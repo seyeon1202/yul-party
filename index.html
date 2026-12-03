@@ -275,8 +275,8 @@ function markCustom(hex){const sw=$("cCustomSw");if(hex){sw.classList.add("on");
 if(HEX.test(me.tone)){customTone=me.tone;$("cCustom").value=me.tone;markCustom(me.tone)}
 
 /* ---------- 복도 치수 ---------- */
-const CW=13,HW=CW/2,WH=6;
-const Z0=32,GZ=4,FZ=-10,STEP=3.2;
+const CW=15,HW=CW/2,WH=6;
+const Z0=25,GZ=4,FZ=-10,STEP=3.2;
 // 만두 광장: 입구 게이트 → 짧은 길 → 넓은 광장(케이크·포토존·벤치) → 출구
 const PAIRS_A=0,PAIRS_B=0,PHOTO_N=0,FZB=0;
 const RZ0=GZ-6,RLEN=40,RZ1=RZ0-RLEN,RHW=15;
@@ -621,7 +621,7 @@ function hop(av,moving,t,fast){const b=av.userData.bob;const h=moving?Math.abs(M
   b.scale.set(1+(moving?(1-h)*.06:0),1-(moving?(1-h)*.08:Math.sin(t*2.2)*.015),1+(moving?(1-h)*.06:0))}
 function restyle(av,tone,name,shape){if(shape&&SHAPES[shape]&&av.userData.shape!==shape)buildBody(av,shape);if(av.userData.tone!==tone){av.userData.dough.color.set(doughOf(tone));av.userData.dough.emissive.set(doughOf(tone));av.userData.ink.color.set(inkOf(tone));av.userData.tone=tone}
   if(av.userData.name!==name){av.userData.tag.material.map.dispose();av.userData.tag.material.map=nameTex(name||"관람객");av.userData.tag.material.needsUpdate=true;av.userData.name=name}}
-const player=makeAvatar(me.tone,me.name||"나",me.shape);player.position.set(0,0,24.5);player.rotation.y=Math.PI;
+const player=makeAvatar(me.tone,me.name||"나",me.shape);player.position.set(0,0,Z0-7.5);player.rotation.y=Math.PI;
 {const onTone=e=>{const v=e.target.value;if(e.target.type==="color"){customTone=v;document.querySelectorAll("input[name=ctone]").forEach(r=>r.checked=false);markCustom(v)}else{customTone=null;markCustom(null)}
     $("doughName").textContent=toneName(v);restyle(player,v,player.userData.name)};
   $("cTones").addEventListener("change",onTone);$("cs-"+me.shape).checked=true;$("cShapes").addEventListener("change",e=>restyle(player,player.userData.tone,player.userData.name,e.target.value));$("cTones").addEventListener("input",e=>{if(e.target.type==="color")onTone(e)})}
@@ -676,7 +676,7 @@ addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,text
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.key==="r"||e.key==="R"){camYawT=0;camPitchT=0;zoomT=1;if(frontView)toggleFront(),camYawT=0}if(e.key==="f"||e.key==="F")toggleFront();});
 
 // 위치 막대: 누르면 그 자리로
-const camPos=new THREE.Vector3(0,5.4,31.4);
+const camPos=new THREE.Vector3(0,5.4,Z0-.6);
 const span=Z0-ZEND,frac=z=>THREE.MathUtils.clamp((Z0-z)/span,0,1);
 $("cakePin").style.left=$("cakeMark").style.left=(frac(RZ0)*100)+"%";
 $("track").addEventListener("click",e=>{const r=$("track").getBoundingClientRect();let z=Z0-(e.clientX-r.left)/r.width*span;
@@ -810,7 +810,7 @@ function openCap(sl){capSlot=sl;$("capNo").textContent="No."+String(sl.n).padSta
 $("capForm").addEventListener("submit",async e=>{e.preventDefault();if(!capSlot||!db)return;const v=$("capIn").value.trim().slice(0,40);
   try{await db.collection("photos").doc(capSlot.i).set({asset:capSlot.asset,cap:v,at:Date.now()});$("capNote").textContent="저장했어요";current=null}catch(err){$("capNote").textContent="저장하지 못했어요. 편집 권한이 있는지 확인해 주세요."}});
 
-$("byeBack").addEventListener("click",()=>{$("bye").hidden=true;player.position.set(0,0,24.5);camYaw=camYawT=0;camPitch=camPitchT=0;camPos.set(0,5.4,31.4);current=null});
+$("byeBack").addEventListener("click",()=>{$("bye").hidden=true;player.position.set(0,0,Z0-7.5);camYaw=camYawT=0;camPitch=camPitchT=0;camPos.set(0,5.4,Z0-.6);current=null});
 
 // 페이지에 새겨 둔 사진 (로그인 안 한 관람객용)
 ZONE_FRAMES.forEach(f=>{const b=BAKED[f.id];if(b&&/^[0-9a-f]{32}$/.test(b[0]))setZoneAsset(f.id,b[0])});
