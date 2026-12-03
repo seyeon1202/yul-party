@@ -1,5 +1,8 @@
 # 유리 생일 파티 🥟
 
+사이트 주소: https://yul-party.netlify.app
+(GitHub에 올라온 내용이 Netlify에 자동으로 반영돼요)
+
 ## GitHub Pages에 올리는 법
 1. GitHub에서 **New repository** → 이름 정하기 (예: `yul-party`) → **Public** → Create
 2. 저장소 화면에서 **Add file → Upload files**
@@ -15,8 +18,8 @@
 
 ## 불꽃 미리보기
 주소 뒤에 `?preview` 를 붙여 열면 케이크 앞에 "불꽃 미리보기" 버튼이 나와요.
-예: `https://내아이디.github.io/yul-party/?preview`
+예: `https://yul-party.netlify.app/?preview`
 
 ## 알아두기
-- 파일을 더블클릭해서 컴퓨터에서 바로 열면 "같이 접속하기"가 안 돼요. 꼭 GitHub Pages 주소로 열어 주세요.
+- 파일을 더블클릭해서 컴퓨터에서 바로 열면 "같이 접속하기"가 안 돼요. 꼭 사이트 주소로 열어 주세요.
 - 같이 접속하기는 서버 없이 사람들끼리 직접 연결돼요. 몇십 명까지는 괜찮고, 회사·학교 와이파이처럼 막힌 곳에서는 일부 사람이 안 보일 수 있어요.
