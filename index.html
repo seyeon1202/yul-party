@@ -701,6 +701,7 @@ function showPrompt(kind,data){const key=kind+(data?data.i:"");if(current===key)
     if(has)btn("크게 보기",()=>openLightboxSrc(""+has,"PHOTO ZONE"));
     if(isEditor&&assets)btn(has?"사진 바꾸기":"유리 사진 걸기",()=>pickPhoto({i:data.id,cap:""}),!!has)}
   if(kind==="seat"){$("pMeta").textContent="무대 앞 객석";$("pTitle").textContent="벤치에 앉아 무대를 봐요";$("pDesc").textContent="앉아서 응원봉 흔들고 다른 만두들과 채팅해요.";btn("앉기",()=>sitDown(data))}
+  if(kind==="wall"){$("pMeta").textContent="YURI GALLERY";$("pTitle").textContent="유리 사진";$("pDesc").textContent="버튼을 누르면 크게 볼 수 있어요.";btn("크게 보기",()=>openLightboxSrc(data.src,"Happy Birthday, Yuri"))}
   if(kind==="seated"){$("pMeta").textContent="무대 앞 객석";$("pTitle").textContent="앉아 있어요";$("pDesc").textContent="움직이면 자리에서 일어나요.";btn("일어나기",standUp)}
   if(kind==="screen"){const n=screenAssets.filter(Boolean).length;$("pMeta").textContent="LED 전광판";$("pTitle").textContent="전광판 유리 사진";$("pDesc").textContent=n?`${n}장이 카운트다운과 번갈아 나와요.`:"사진을 올리면 카운트다운과 번갈아 나와요.";
     btn(n?"사진 다시 고르기":"사진 고르기 (최대 20장)",()=>{$("screenFiles").value="";$("screenFiles").click()})}
@@ -715,6 +716,7 @@ function nearest(){const p=player.position;
   {const f=ZONE_FRAMES.find(f=>Math.hypot(p.x-zoneSpotX(f),p.z-f.spotZ)<1.4);if(f)return["spot",f]}
   {const f=ZONE_FRAMES.find(f=>p.distanceTo(f.spot)<2);if(f)return["zone",f]}
   {let bs=null,bd=.8;SEATS.forEach(se=>{const d=Math.hypot(p.x-se.sx,p.z-se.sz)*(p.z<se.z?1:9);if(d<bd){bd=d;bs=se}});if(bs)return["seat",bs]}
+  {const wf=WALL_FRAMES.find(f=>f.src&&Math.hypot(p.x-f.pos.x,p.z-f.pos.z)<2);if(wf)return["wall",wf]}
   if(Math.abs(p.x)<4.5&&p.z<SZ+2.6&&p.z>RZ1)return["cake"];
   if(p.z<SZ+2.6&&p.z>RZ1&&Math.abs(p.x)<RHW-5&&isEditor&&assets)return["screen"];
   
@@ -856,9 +858,26 @@ const SCREEN_MAX=20,screenAssets=[],screenImgs={};let slide=-1,slideT=0;
 const scrStars=Array.from({length:180},()=>[Math.random()*2000,Math.random()*scrC.height,Math.random()*2+.6,Math.random()]);
 function screenList(){return screenAssets.filter(a=>a&&screenImgs[a])}
 function loadScreenImg(a){if(!a||a in screenImgs)return;screenImgs[a]=null;loadImg(""+a).then(im=>{screenImgs[a]=im}).catch(()=>{delete screenImgs[a]})}
+const WALL_FRAMES=[];
+{const FW=2.6,FH=3.25,FY=3.1,frameM=mat("#1c1a3a",{roughness:.5,metalness:.4}),emptyM=new THREE.MeshBasicMaterial({color:"#2a2760"});
+  const glowC=document.createElement("canvas");glowC.width=glowC.height=128;{const g=glowC.getContext("2d"),gr=g.createRadialGradient(64,40,0,64,64,64);gr.addColorStop(0,"rgba(255,236,200,.85)");gr.addColorStop(.5,"rgba(255,200,230,.25)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,128,128)}
+  const glowT=new THREE.CanvasTexture(glowC);
+  [-1,1].forEach(side=>[-26,-18.5,-11].forEach((z,k)=>{const g=new THREE.Group();g.position.set(side*(RHW-.02),0,z);g.rotation.y=-side*Math.PI/2;scene.add(g);
+    const wash=new THREE.Mesh(new THREE.PlaneGeometry(FW+2.6,FH+2.8),new THREE.MeshBasicMaterial({map:glowT,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));wash.position.set(0,FY+.5,.01);g.add(wash);
+    const fr=new THREE.Mesh(new THREE.BoxGeometry(FW+.36,FH+.36,.1),frameM);fr.position.set(0,FY,.06);g.add(fr);
+    const trim=new THREE.Mesh(new THREE.BoxGeometry(FW+.12,FH+.12,.11),brassM);trim.position.set(0,FY,.065);g.add(trim);
+    const pic=new THREE.Mesh(new THREE.PlaneGeometry(FW,FH),emptyM);pic.position.set(0,FY,.125);g.add(pic);
+    const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,FW*.7,10),brassM);lamp.rotation.z=Math.PI/2;lamp.position.set(0,FY+FH/2+.42,.35);g.add(lamp);
+    const arm=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.35),brassM);arm.position.set(0,FY+FH/2+.42,.18);g.add(arm);
+    const wp=new THREE.Vector3();pic.getWorldPosition(wp);
+    WALL_FRAMES.push({id:"w"+(side<0?"l":"r")+k,i:"w"+(side<0?"l":"r")+k,pic,side,z,pos:new THREE.Vector3(side*(RHW-1.6),0,z),src:null})}))}
 {const P=window.YUL_PHOTOS||{},ok=u=>typeof u==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp|gif)$/i.test(u)&&!/^\/\//.test(u);
   (Array.isArray(P.screen)?P.screen:[]).filter(ok).slice(0,SCREEN_MAX).forEach((u,i)=>{screenAssets[i]=u;loadScreenImg(u)});
-  ZONE_FRAMES.forEach(f=>{if(ok(P[f.id]))setZoneAsset(f.id,P[f.id])})}
+  ZONE_FRAMES.forEach(f=>{if(ok(P[f.id]))setZoneAsset(f.id,P[f.id])});
+  /* 광장 벽 액자 6개: photos.js의 wall 사진, 없으면 전광판 사진으로 채워요 */
+  const wallList=(Array.isArray(P.wall)?P.wall:[]).filter(ok),fallback=(Array.isArray(P.screen)?P.screen:[]).filter(ok);
+  WALL_FRAMES.forEach((f,i)=>{const src=wallList[i]||fallback[i%Math.max(1,fallback.length)];if(!src)return;f.src=src;
+    loadImg(src).then(im=>{f.pic.material=new THREE.MeshBasicMaterial({map:coverCanvas(im,640,800),toneMapped:false})}).catch(()=>{})})}
 (BAKED.screen||[]).forEach((a,i)=>{if(typeof a==="string"&&/^[0-9a-f]{32}$/.test(a)&&i<SCREEN_MAX){screenAssets[i]=a;loadScreenImg(a)}});
 function drawScreen(st){const g=scrC.getContext("2d"),w=2000,h=scrC.height,list=screenList();if(slide>=list.length)slide=-1;
   g.save();g.textAlign="center";try{g.letterSpacing="0px"}catch(e){}
