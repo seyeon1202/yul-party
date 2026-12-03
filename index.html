@@ -89,11 +89,12 @@ body.shot #shotExit{display:flex}
 .prompt .meta{font-family:var(--f-mono);font-size:11px;color:var(--brass);letter-spacing:.08em}
 .prompt p{margin:0;font-size:13px;color:var(--soft)}
 .prompt .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.prompt.mini{width:auto!important;flex-direction:row;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;border-top:1px solid var(--line)}
+.prompt.mini{width:auto!important;flex-direction:row;align-items:center;gap:9px;padding:5px 5px 5px 13px;border-radius:999px;border-top:1px solid var(--line)}
 .prompt.mini .meta,.prompt.mini p{display:none}
-.prompt.mini h2{font-size:14px;font-family:inherit;font-weight:600}
+.prompt.mini h2{font-size:12.5px;font-family:inherit;font-weight:600}
 .prompt.mini .acts{margin:0}
-.prompt.mini .acts button{padding:7px 14px;font-size:13px}
+.prompt.mini .acts button{padding:5px 11px;font-size:12px;min-height:0}
+@media (pointer:coarse){.prompt.mini{right:max(8px,env(safe-area-inset-right,0px))!important}}
 .hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);font-family:var(--f-mono);font-size:11.5px;color:var(--soft);padding:8px 14px;white-space:nowrap}
 kbd{font-family:var(--f-mono);border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--solid);color:var(--ink)}
 
