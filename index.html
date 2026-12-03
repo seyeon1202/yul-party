@@ -492,10 +492,13 @@ ZONE_FRAMES.forEach(f=>{const grp=new THREE.Group();grp.position.set(f.s*(HW-.01
     g.fillStyle="#c9cff0";g.textAlign="center";g.font="600 30px 'IBM Plex Sans KR', sans-serif";g.fillText(f.label,w/2,h/2)});
   f.emptyMat=new THREE.MeshBasicMaterial({map:zt,toneMapped:false});
   f.pic=new THREE.Mesh(new THREE.PlaneGeometry(W2,H2),f.emptyMat);f.pic.position.set(0,CY,.14);grp.add(f.pic);
+  f.fit=(w,h)=>{f.pic.scale.set(w/W2,h/H2,1);o.scale.set((w+.5)/(W2+.5),(h+.5)/(H2+.5),1);l.scale.set((w+.14)/(W2+.14),(h+.14)/(H2+.14),1)};
   f.spot=new THREE.Vector3(f.s*(HW-2.2),0,f.z)});
 function setZoneAsset(id,a){const f=ZONE_FRAMES.find(x=>x.id===id);if(!f||zoneAssets[id]===a)return;zoneAssets[id]=a;
   if(!a){if(f.pic.material!==f.emptyMat){f.pic.material.dispose();f.pic.material=f.emptyMat}return}
-  loadImg(""+a).then(im=>{if(zoneAssets[id]!==a)return;if(f.pic.material!==f.emptyMat){f.pic.material.map.dispose();f.pic.material.dispose()}f.pic.material=new THREE.MeshBasicMaterial({map:coverCanvas(im,780,975),toneMapped:false})}).catch(()=>{})}
+  loadImg(""+a).then(im=>{if(zoneAssets[id]!==a)return;if(f.pic.material!==f.emptyMat){f.pic.material.map.dispose();f.pic.material.dispose()}const ar=im.naturalWidth/im.naturalHeight,MW=3.7,MH=3.9;let w=MW,h=MW/ar;if(h>MH){h=MH;w=MH*ar}
+    const c=document.createElement("canvas"),k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;f.pic.material=new THREE.MeshBasicMaterial({map:t,toneMapped:false});f.fit(w,h)}).catch(()=>{})}
 {const st=canvasTex(256,256,(g,w,h)=>{g.strokeStyle="rgba(246,230,184,.9)";g.lineWidth=5;g.beginPath();g.arc(128,128,104,0,7);g.stroke();
     g.fillStyle="rgba(246,230,184,.95)";g.beginPath();for(let i=0;i<10;i++){const r=i%2?22:52,a=i*Math.PI/5-Math.PI/2;g.lineTo(128+Math.cos(a)*r,118+Math.sin(a)*r)}g.closePath();g.fill();
     g.font="600 24px 'IBM Plex Mono', monospace";g.textAlign="center";g.fillText("PHOTO SPOT",128,206)});
