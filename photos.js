@@ -11,7 +11,6 @@ window.YUL_PHOTOS = {
     "photos/screen2.jpg",
     "photos/screen3.jpg",
     "photos/screen4.jpg",
-    "photos/screen5.jpg",
     "photos/screen6.jpg",
   ],
 
