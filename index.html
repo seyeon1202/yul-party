@@ -894,7 +894,7 @@ setInterval(()=>{const L=bdayState().party?0:screenList().length;if(L){slideT++;
 const bursts=[],FW_PAL=[["#ff4fa3","#ffc2e0"],["#ffc02e","#ffe9a0"],["#8f6bff","#e6ddff"],["#3fd3ff","#bff3ff"],["#ff4f6a","#ffab5e"],["#b47bff","#ff7fc8"],["#4dffb0","#fff07a"],["#ff7fc0","#9f8cff"]];
 const fwFlash=new THREE.PointLight("#ffd6ec",0,30,2);scene.add(fwFlash);
 function burst(x,y,z,big,type){
-  type=type||(()=>{const r=Math.random();return r<.3?"peony":r<.45?"ring":r<.6?"heart":r<.78?"willow":"double"})();
+  type=type||(()=>{const r=Math.random();return r<.35?"peony":r<.55?"heart":r<.75?"willow":"double"})();
   const pal=FW_PAL[Math.random()*FW_PAL.length|0],pal2=FW_PAL[Math.random()*FW_PAL.length|0],c1=new THREE.Color(pal[0]),c2=new THREE.Color(pal[1]),c3=new THREE.Color(pal2[0]);
   const n=type==="willow"?(big?300:220):type==="ring"?(big?200:150):type==="heart"?(big?260:200):(big?360:260),pos=new Float32Array(n*3),vel=[],col=new Float32Array(n*3),base=(big?8:6.2);
   const nrm=new THREE.Vector3((Math.random()-.5)*.6,(Math.random()-.5)*.6,1).normalize(),q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),nrm);
