@@ -870,14 +870,17 @@ const WALL_FRAMES=[];
     const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,FW*.7,10),brassM);lamp.rotation.z=Math.PI/2;lamp.position.set(0,FY+FH/2+.42,.35);g.add(lamp);
     const arm=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.35),brassM);arm.position.set(0,FY+FH/2+.42,.18);g.add(arm);
     const wp=new THREE.Vector3();pic.getWorldPosition(wp);
-    WALL_FRAMES.push({id:"w"+(side<0?"l":"r")+k,i:"w"+(side<0?"l":"r")+k,pic,side,z,pos:new THREE.Vector3(side*(RHW-1.6),0,z),src:null})}))}
+    const fit=(w,h)=>{pic.scale.set(w/FW,h/FH,1);fr.scale.set((w+.36)/(FW+.36),(h+.36)/(FH+.36),1);trim.scale.set((w+.12)/(FW+.12),(h+.12)/(FH+.12),1);lamp.position.y=arm.position.y=FY+h/2+.42;lamp.scale.y=w/FW;wash.scale.set((w+2.6)/(FW+2.6),(h+2.8)/(FH+2.8),1)};
+    WALL_FRAMES.push({fit,id:"w"+(side<0?"l":"r")+k,i:"w"+(side<0?"l":"r")+k,pic,side,z,pos:new THREE.Vector3(side*(RHW-1.6),0,z),src:null})}))}
 {const P=window.YUL_PHOTOS||{},ok=u=>typeof u==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp|gif)$/i.test(u)&&!/^\/\//.test(u);
   (Array.isArray(P.screen)?P.screen:[]).filter(ok).slice(0,SCREEN_MAX).forEach((u,i)=>{screenAssets[i]=u;loadScreenImg(u)});
   ZONE_FRAMES.forEach(f=>{if(ok(P[f.id]))setZoneAsset(f.id,P[f.id])});
   /* 광장 벽 액자 6개: photos.js의 wall 사진, 없으면 전광판 사진으로 채워요 */
   const wallList=(Array.isArray(P.wall)?P.wall:[]).filter(ok),fallback=(Array.isArray(P.screen)?P.screen:[]).filter(ok);
   WALL_FRAMES.forEach((f,i)=>{const src=wallList[i]||fallback[i%Math.max(1,fallback.length)];if(!src)return;f.src=src;
-    loadImg(src).then(im=>{f.pic.material=new THREE.MeshBasicMaterial({map:coverCanvas(im,640,800),toneMapped:false})}).catch(()=>{})})}
+    loadImg(src).then(im=>{const ar=im.naturalWidth/im.naturalHeight,MW=2.9,MH=3.4;let w=MW,h=MW/ar;if(h>MH){h=MH;w=MH*ar}
+      const c=document.createElement("canvas"),k=Math.min(1,1024/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;f.pic.material=new THREE.MeshBasicMaterial({map:t,toneMapped:false});f.fit(w,h)}).catch(()=>{})})}
 (BAKED.screen||[]).forEach((a,i)=>{if(typeof a==="string"&&/^[0-9a-f]{32}$/.test(a)&&i<SCREEN_MAX){screenAssets[i]=a;loadScreenImg(a)}});
 function drawScreen(st){const g=scrC.getContext("2d"),w=2000,h=scrC.height,list=screenList();if(slide>=list.length)slide=-1;
   g.save();g.textAlign="center";try{g.letterSpacing="0px"}catch(e){}

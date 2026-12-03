@@ -17,6 +17,12 @@ window.YUL_PHOTOS = {
   // 광장 벽 액자 6개 (왼쪽 벽 3개 → 오른쪽 벽 3개 순서, 무대 쪽부터)
   // 비워 두면 전광판 사진으로 채워져요
   wall: [
+    "photos/wall1.jpg",
+    "photos/wall2.jpg",
+    "photos/screen1.jpg",
+    "photos/wall4.jpg",
+    "photos/wall5.jpg",
+    "photos/wall6.jpg",
   ],
 
   // 입구 포토존 왼쪽 액자
