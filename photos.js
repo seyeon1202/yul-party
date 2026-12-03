@@ -7,7 +7,6 @@
 window.YUL_PHOTOS = {
   // 전광판 사진 (최대 20장, 적은 순서대로 10초씩 나와요)
   screen: [
-    "photos/screen1.jpg",
     "photos/screen2.jpg",
     "photos/screen3.jpg",
     "photos/screen4.jpg",
