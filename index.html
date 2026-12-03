@@ -675,11 +675,11 @@ $("track").addEventListener("click",e=>{const r=$("track").getBoundingClientRect
 
 /* ---------- 안내 카드 ---------- */
 let current=null,isEditor=false,assets=null,db=null,room=null;
-let shotT=0;
+let shotT=0;const shotOff=new THREE.Vector3();
 function shotShow(){const b=$("shotExit");b.classList.remove("fade");clearTimeout(shotT);shotT=setTimeout(()=>b.classList.add("fade"),2600)}
-function enterShot(data){const port=innerWidth<innerHeight;player.position.set(zoneSpotX(data),0,data.spotZ);player.rotation.y=-data.s*Math.PI/2;frontView=true;camYaw=camYawT=-data.s*(Math.PI/2-(port?.62:.28));if(port)zoomT=Math.max(zoomT,1.35);camPitch=camPitchT=0;$("frontBtn").textContent="뒤에서 보기";
+function enterShot(data){const port=innerWidth<innerHeight;player.position.set(zoneSpotX(data),0,data.spotZ);player.rotation.y=-data.s*Math.PI/2;frontView=true;camYaw=camYawT=-data.s*(Math.PI/2-(port?.5:.36));zoomT=port?1.1:.72;if(port)shotOff.set(data.s*1.25,0,1.5);else shotOff.set(0,0,0);camPitch=camPitchT=0;$("frontBtn").textContent="뒤에서 보기";
   $("chat").hidden=true;document.body.classList.add("shot");current=null;shotShow()}
-function exitShot(){if(!document.body.classList.contains("shot"))return;document.body.classList.remove("shot");clearTimeout(shotT);if(frontView)toggleFront();current=null}
+function exitShot(){if(!document.body.classList.contains("shot"))return;document.body.classList.remove("shot");clearTimeout(shotT);zoomT=1;shotOff.set(0,0,0);if(frontView)toggleFront();current=null}
 function showPrompt(kind,data){const key=kind+(data?data.i:"");if(current===key)return;current=key;
   const p=$("prompt"),acts=$("pActs");acts.innerHTML="";
   if(!kind){p.hidden=true;$("hint").hidden=false;return}
@@ -743,7 +743,7 @@ function tick(){
     const sn=Math.sin(camYaw),c=Math.cos(camYaw);let d=(frontView?9.5:8)*zoom;
     for(let k=.3;k<=d+.001;k+=.15){if(!camFree(P.x+sn*k,P.z+c*k)){d=Math.max(1.1,k-.35);break}}
     const pu=Math.max(0,camPitch);d*=1-pu*.4;const want=new THREE.Vector3(P.x+sn*d,P.y+Math.max(1.3,(frontView?1.4+1.4*(d/9.5):1.6+3.8*(d/8))-pu*2.4-Math.min(0,camPitch)*-3),P.z+c*d);
-    camPos.lerp(want,Math.min(1,dt*6));if(!camFree(camPos.x,camPos.z))camPos.copy(want);camera.position.copy(camPos);if(frontView)camera.lookAt(P.x,P.y+1.7+Math.tan(camPitch)*6,P.z);else{const zf=Math.min(1,zoom),ah=4*zf;camera.lookAt(P.x-sn*ah,P.y+2.7-(1-zf)*1.3+Math.tan(camPitch)*6,P.z-c*ah)}}
+    camPos.lerp(want,Math.min(1,dt*6));if(!camFree(camPos.x,camPos.z))camPos.copy(want);camera.position.copy(camPos);if(frontView)camera.lookAt(P.x+shotOff.x,P.y+1.7+Math.tan(camPitch)*6,P.z+shotOff.z);else{const zf=Math.min(1,zoom),ah=4*zf;camera.lookAt(P.x-sn*ah,P.y+2.7-(1-zf)*1.3+Math.tan(camPitch)*6,P.z-c*ah)}}
   glow.position.set(P.x,P.y+3.2,P.z+1.5);
   sky.position.set(P.x,0,P.z);
   starLayers.forEach((m,i)=>{m.opacity=.7+Math.sin(t*(1.3+i*.7)+i*2)*.3});sparkM.opacity=.55+Math.sin(t*2.1)*.25;
