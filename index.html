@@ -59,6 +59,16 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tile svg{width:16px;height:16px;flex:none;color:var(--brass)}
 .tile[aria-pressed="true"]{border-color:#ff8fc4;background:rgba(255,143,196,.16);color:#ffe0ee;box-shadow:0 0 16px rgba(255,143,196,.35)}
 .tile[aria-pressed="true"] svg{color:#ff8fc4}
+#where{display:none!important}
+@media (max-width:560px){
+  .title{padding:9px 12px 10px;gap:2px;width:min(270px,100%)}
+  .title h1{font-size:15px}
+  .title .row{font-size:10.5px;gap:8px}
+  .my-row{margin-top:7px;padding-top:7px;gap:5px}
+  .tile{padding:6px 6px;font-size:12px;gap:5px;border-radius:7px}
+  .tile svg{width:14px;height:14px}
+  .chip{padding:7px 11px;font-size:12px}
+}
 .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .chip{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:13px;backdrop-filter:blur(10px)}
 body.shot .hud-top,body.shot #hint,body.shot #prompt,body.shot .zoompad,body.shot #joy,body.shot #chat,body.shot #toast{visibility:hidden!important}
