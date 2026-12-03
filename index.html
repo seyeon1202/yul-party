@@ -830,9 +830,9 @@ const beams=[];{
     const spk=new THREE.Points(sg,new THREE.PointsMaterial({size:.13,map:new THREE.CanvasTexture(dc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));scene.add(spk);beams.push(spk)}
   const sp=new THREE.PointLight("#ffd6e6",1.2,9,2);sp.position.set(0,STH+4,CAKEZ+1.5);scene.add(sp);beams[0].visible=false;beams[2].visible=false}
 // LED 전광판
-const scrC=document.createElement("canvas");scrC.width=2000;scrC.height=Math.round(2000*14/(RHW*2-2.6));
+const scrC=document.createElement("canvas");scrC.width=2000;scrC.height=Math.round(2000*15.2/(RHW*2-2.6));
 const scrTex=new THREE.CanvasTexture(scrC);scrTex.encoding=THREE.sRGBEncoding;
-const SCR_W=RHW*2-2.6,SCR_H=14,SCR_Y=STH+.6+SCR_H/2;
+const SCR_W=RHW*2-2.6,SCR_H=15.2,SCR_Y=STH+.6+SCR_H/2;
 {const fr=new THREE.Mesh(new THREE.BoxGeometry(SCR_W+.8,SCR_H+.8,.4),mat("#07070c",{roughness:.5}));fr.position.set(0,SCR_Y,RZ1+.55);scene.add(fr);
   const sc=new THREE.Mesh(new THREE.PlaneGeometry(SCR_W,SCR_H),new THREE.MeshBasicMaterial({map:scrTex,toneMapped:false}));sc.position.set(0,SCR_Y,RZ1+.78);scene.add(sc)}
 const SCREEN_MAX=20,screenAssets=[],screenImgs={};let slide=-1,slideT=0;
