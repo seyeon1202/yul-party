@@ -89,6 +89,11 @@ body.shot #shotExit{display:flex}
 .prompt .meta{font-family:var(--f-mono);font-size:11px;color:var(--brass);letter-spacing:.08em}
 .prompt p{margin:0;font-size:13px;color:var(--soft)}
 .prompt .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.prompt.mini{width:auto!important;flex-direction:row;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;border-top:1px solid var(--line)}
+.prompt.mini .meta,.prompt.mini p{display:none}
+.prompt.mini h2{font-size:14px;font-family:inherit;font-weight:600}
+.prompt.mini .acts{margin:0}
+.prompt.mini .acts button{padding:7px 14px;font-size:13px}
 .hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);font-family:var(--f-mono);font-size:11.5px;color:var(--soft);padding:8px 14px;white-space:nowrap}
 kbd{font-family:var(--f-mono);border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--solid);color:var(--ink)}
 
@@ -510,13 +515,13 @@ function zoneTitle(){const t=canvasTex(1024,160,(g,w,h)=>{g.textAlign="center";g
 /* ---------- 만남의 장소 (케이크 방 오른쪽 벽): 벤치 ---------- */
 const SEATS=[],BENCH_DZ=[],BENCHES=[],BENCH_L=6.2;
 {const velvet=mat("#2b2f7a",{roughness:.85}),cushion=mat("#3a3f9a",{roughness:.8});
-  [-24,-20.6,-17.2].forEach((bz,ri)=>[-5.2,5.2].forEach(bx=>{const g=new THREE.Group();g.position.set(bx,0,bz);scene.add(g);BENCHES.push({x:bx,z:bz});
+  [-21.5,-18.1,-14.7].forEach((bz,ri)=>[-5.2,5.2].forEach(bx=>{const g=new THREE.Group();g.position.set(bx,0,bz);scene.add(g);BENCHES.push({x:bx,z:bz});
     const seat=new THREE.Mesh(new THREE.BoxGeometry(BENCH_L,.16,.95),cushion);seat.position.y=.5;g.add(seat);
-    const back=new THREE.Mesh(new THREE.BoxGeometry(BENCH_L,.85,.16),velvet);back.position.set(0,.95,.42);g.add(back);
-    const trim=new THREE.Mesh(new THREE.BoxGeometry(BENCH_L+.06,.05,.2),brassM);trim.position.set(0,1.39,.42);g.add(trim);
+    const back=new THREE.Mesh(new THREE.BoxGeometry(BENCH_L,.34,.16),velvet);back.position.set(0,.74,.46);g.add(back);
+    const trim=new THREE.Mesh(new THREE.BoxGeometry(BENCH_L+.06,.05,.2),brassM);trim.position.set(0,.92,.46);g.add(trim);
     const frame=new THREE.Mesh(new THREE.BoxGeometry(BENCH_L+.1,.06,1),brassM);frame.position.y=.41;g.add(frame);
     [[-1,-.38],[-1,.38],[1,-.38],[1,.38],[0,-.38],[0,.38]].forEach(([fx,z])=>{const leg=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.4,8),brassM);leg.position.set(fx*(BENCH_L/2-.15),.2,z);g.add(leg)});
-    [-2.3,-.77,.77,2.3].forEach((dx,k)=>SEATS.push({x:bx+dx,z:bz-.05,sx:bx+dx,sz:bz-1.05,i:`b${ri}_${bx>0?"r":"l"}${k}`}))}))}
+    [-2.3,-.77,.77,2.3].forEach((dx,k)=>SEATS.push({x:bx+dx,z:bz-.3,sx:bx+dx,sz:bz-1.05,i:`b${ri}_${bx>0?"r":"l"}${k}`}))}))}
 let sitting=null;
 
 /* ---------- 케이크 (로툰다 중앙) ---------- */
@@ -683,7 +688,7 @@ function exitShot(){if(!document.body.classList.contains("shot"))return;document
 function showPrompt(kind,data){const key=kind+(data?data.i:"");if(current===key)return;current=key;
   const p=$("prompt"),acts=$("pActs");acts.innerHTML="";
   if(!kind){p.hidden=true;$("hint").hidden=false;return}
-  p.hidden=false;$("hint").hidden=true;
+  p.hidden=false;$("hint").hidden=true;p.classList.toggle("mini",kind==="seated");
   const btn=(label,fn,ghost)=>{const b=document.createElement("button");b.type="button";b.className="btn"+(ghost?" ghost":"");b.textContent=label;b.addEventListener("click",fn);acts.appendChild(b)};
   if(kind==="photo"){$("pMeta").textContent="No."+String(data.n).padStart(3,"0");$("pTitle").textContent=data.cap||(data.asset?"만두들의 사진":"비어 있는 액자");
     $("pDesc").textContent=data.asset?"크게 보기로 원본 화질을 볼 수 있어요.":"사진이 곧 걸릴 자리예요.";
