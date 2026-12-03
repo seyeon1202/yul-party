@@ -254,7 +254,7 @@ const toneName=k=>DOUGH_NAME[k]||(HEX.test(k||"")?"내 컬러 "+k.toUpperCase():
 
 (()=>{const now=new Date(Date.now()+9*3600e3),y=now.getUTCFullYear(),today=Date.UTC(y,now.getUTCMonth(),now.getUTCDate());
   let bd=Date.UTC(y,11,5);if(today>bd)bd=Date.UTC(y+1,11,5);const n=Math.round((bd-today)/864e5);
-  $("dday").textContent=n===0?"D-DAY 생일 축하해요!":`D-${n} · 12.05`;})();
+  $("dday").textContent=n===0?"유리야 생일 축하해! ♥":`D-${n} · 12.05`;})();
 let toastT;function toast(s,ms){const t=$("toast");t.textContent=s;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,ms||3200)}
 
 function tonePicker(el,name,sel,dough){el.innerHTML="";TONES.forEach(t=>{const c=dough?DOUGH[t.k]:t.c,lab=dough?DOUGH_NAME[t.k]:t.k;
@@ -870,7 +870,7 @@ function drawScreen(st){const g=scrC.getContext("2d"),w=2000,h=scrC.height,list=
       try{g.letterSpacing="4px"}catch(e){}g.shadowColor="rgba(255,143,196,.7)";g.fillStyle="#ff8fc4";g.font="600 64px 'Cormorant Garamond', 'Gowun Batang', serif";g.fillText("HAPPY BIRTHDAY YUL ♥",w/2,680)}}
   g.restore();g.fillStyle="rgba(0,0,0,.09)";for(let y=0;y<h;y+=4)g.fillRect(0,y,w,1);
   scrTex.needsUpdate=true}
-function drawCountdown(){const st=bdayState();drawScreen(st);$("dday").textContent=st.party?"D-DAY 생일 축하해요!":(st.d>0?`D-${st.d} · `:"12시까지 ")+st.hms}
+function drawCountdown(){const st=bdayState();drawScreen(st);$("dday").textContent=st.party?"유리야 생일 축하해! ♥":(st.d>0?`D-${st.d} · `:"12시까지 ")+st.hms}
 $("screenFiles").addEventListener("change",async()=>{const files=[...$("screenFiles").files].slice(0,SCREEN_MAX);if(!files.length||!assets||!db)return;let done=0;
   for(let i=0;i<files.length;i++){toast(`전광판 사진 올리는 중 ${done}/${files.length}`,60000);
     let ok=false;for(let tries=0;tries<3&&!ok;tries++){try{const up=await assets.upload(await shrink(files[i]));await db.collection("photos").doc("s"+(i+1)).set({asset:up.id,at:Date.now()});ok=true;done++}
