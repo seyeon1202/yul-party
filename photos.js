@@ -11,8 +11,8 @@ window.YUL_PHOTOS = {
   ],
 
   // 입구 포토존 왼쪽 액자
-  zone: "photos/zone1.jpg",
+  zone: "photos/zone-left.jpg",
 
   // 입구 포토존 오른쪽 액자 (사진이 없으면 "" 로 두세요)
-  zone2: "",
+  zone2: "photos/zone-right.jpg",
 };
