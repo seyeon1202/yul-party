@@ -897,7 +897,7 @@ if(/[?&]demo\b/.test(location.search)){const k=Date.now()+9*3600e3,y=new Date(k)
 let wasBefore=!bdayState().party,nextAmbient=0;
 drawCountdown();
 setInterval(()=>{const L=bdayState().party?0:screenList().length;if(L){slideT++;if(slideT>=(slide<0?20:10)){slideT=0;slide=slide+1>=L?-1:slide+1}}else slide=-1;drawCountdown();const st=bdayState();
-  if(st.party&&wasBefore){wasBefore=false;grandShow();toast("🎉 HAPPY BIRTHDAY YUL! 유리야 생일 축하해!",8000)}
+  if(st.party&&wasBefore){wasBefore=false;grandShow();toast("🎉 유리야 생일축하해! 🎉",8000)}
   if(st.party&&clock.elapsedTime>nextAmbient){nextAmbient=clock.elapsedTime+(nextAmbient?4+Math.random()*4:32);fireShow(4,1800)}},1000);
 
 /* ---------- 폭죽 ---------- */
