@@ -1,7 +1,7 @@
 # 유리 생일 파티 🥟
 
-사이트 주소: https://yul-party.netlify.app
-(GitHub에 올라온 내용이 Netlify에 자동으로 반영돼요)
+사이트 주소: https://yul-party.vercel.app
+(GitHub에 올라온 내용이 Vercel에 자동으로 반영돼요)
 
 ## GitHub Pages에 올리는 법
 1. GitHub에서 **New repository** → 이름 정하기 (예: `yul-party`) → **Public** → Create
@@ -18,11 +18,11 @@
 
 ## 불꽃 미리보기
 주소 뒤에 `?preview` 를 붙여 열면 케이크 앞에 "불꽃 미리보기" 버튼이 나와요.
-예: `https://yul-party.netlify.app/?preview`
+예: `https://yul-party.vercel.app/?preview`
 
 ## 0시 미리보기
 주소 뒤에 `?demo` 를 붙이면 0시 15초 전부터 시작해서, 카운트다운이 끝나는 순간을 미리 볼 수 있어요. (나만 그렇게 보이고 실제 시간은 그대로예요)
-예: `https://yul-party.netlify.app/?demo`
+예: `https://yul-party.vercel.app/?demo`
 
 ## 알아두기
 - 파일을 더블클릭해서 컴퓨터에서 바로 열면 "같이 접속하기"가 안 돼요. 꼭 사이트 주소로 열어 주세요.
