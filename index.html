@@ -133,7 +133,7 @@ textarea{min-height:90px;resize:vertical}
 .mine{color:var(--brass)}
 .wish p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
 .empty{border:1px dashed var(--line);padding:18px;text-align:center;color:var(--soft);border-radius:6px}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + max(210px,34vh));transform:translateX(-50%);padding:8px 14px;font-size:13px;pointer-events:none;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + max(210px,34vh));transform:translateX(-50%);padding:8px 14px;font-size:min(13px,3.7vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;max-width:calc(100% - 32px)}
 .lightbox{position:fixed;inset:0;z-index:8;background:rgba(6,5,9,.92);display:grid;place-items:center;
   padding:calc(env(safe-area-inset-top,0px) + 56px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
 .lightbox figure{margin:0;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:100%;max-height:100%}
@@ -897,7 +897,7 @@ if(/[?&]demo\b/.test(location.search)){const k=Date.now()+9*3600e3,y=new Date(k)
 let wasBefore=!bdayState().party,nextAmbient=0;
 drawCountdown();
 setInterval(()=>{const L=bdayState().party?0:screenList().length;if(L){slideT++;if(slideT>=(slide<0?20:10)){slideT=0;slide=slide+1>=L?-1:slide+1}}else slide=-1;drawCountdown();const st=bdayState();
-  if(st.party&&wasBefore){wasBefore=false;grandShow();toast("🎉 유리야 생일축하해! 🎉",8000)}
+  if(st.party&&wasBefore){wasBefore=false;grandShow();toast("🎉 효리수 비주얼센터 유리야 생일축하해! 🎉",8000)}
   if(st.party&&clock.elapsedTime>nextAmbient){nextAmbient=clock.elapsedTime+(nextAmbient?4+Math.random()*4:32);fireShow(4,1800)}},1000);
 
 /* ---------- 폭죽 ---------- */
