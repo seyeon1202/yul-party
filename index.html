@@ -352,7 +352,7 @@ function box(w,h,d,x,y,z,m){if(!m){const t=wallTex.clone();t.needsUpdate=true;t.
   box(.3,WH,Z0-RZ0,s*(HW+.15),WH/2,(Z0+RZ0)/2);
   box(.3,WH,RZ1-ZEND,s*(HW+.15),WH/2,(RZ1+ZEND)/2);
   box(.3,WH,RLEN,s*(RHW+.15),WH/2,(RZ0+RZ1)/2);
-  box(RHW-HW,WH,.3,s*(HW+RHW)/2,WH/2,RZ0+.15);box(RHW-HW,WH,.3,s*(HW+RHW)/2,WH/2,RZ1-.15);
+  box(RHW-HW,WH,.3,s*(HW+RHW)/2,WH/2,RZ0);box(RHW-HW,WH,.3,s*(HW+RHW)/2,WH/2,RZ1-.15);
   box(.06,.18,Z0-RZ0,s*(HW-.03),.09,(Z0+RZ0)/2,brassM);box(.06,.18,RZ1-ZEND,s*(HW-.03),.09,(RZ1+ZEND)/2,brassM);box(.06,.18,RLEN,s*(RHW-.03),.09,(RZ0+RZ1)/2,brassM);
 });
 box(CW+.6,WH,.3,0,WH/2,ZEND-.15);
@@ -761,8 +761,8 @@ function showPrompt(kind,data){const key=kind+(data?data.i:"");if(current===key)
     if(data.asset)btn("크게 보기",()=>openLightbox(data));
     if(isEditor&&assets){btn(data.asset?"사진 바꾸기":"사진 걸기",()=>pickPhoto(data),!!data.asset);btn("설명 쓰기",()=>openCap(data),true)}}
   if(kind==="cakeshot"){$("pMeta").textContent="PHOTO ZONE";$("pTitle").textContent="유리처럼 케이크 먹고 인증샷";
-    if(player.userData.slice){$("pDesc").textContent="버튼을 누르면 화면의 글씨와 버튼이 사라져요. 그때 캡처해요!";btn("유리처럼 먹기 📸",()=>enterCakeShot(true));btn("인증샷 찍기 📸",()=>enterCakeShot(false))}
-    else{$("pDesc").textContent="무대 위 케이크에서 한 조각 받아 오면 유리처럼 먹으면서 찍을 수 있어요 🍰";btn("인증샷 찍기 📸",()=>enterCakeShot(false))}}
+    $("pDesc").textContent="버튼을 누르면 화면의 글씨와 버튼이 사라져요. 그때 캡처해요!";
+    btn("유리처럼 먹기 📸",()=>{if(player.userData.slice)enterCakeShot(true);else toast("무대 위 케이크에서 한 조각 받아 오세요 🍰",3000)});btn("인증샷 찍기 📸",()=>enterCakeShot(false))}
   if(kind==="spot"){const data2=data;$("pMeta").textContent="PHOTO SPOT · 포토존";$("pTitle").textContent="포토존에서 인증샷";$("pDesc").textContent="버튼을 누르면 화면의 글씨와 버튼이 모두 사라져요. 그때 화면을 캡처해서 남겨요!";
     btn("인증샷 찍기 📸",()=>enterShot(data))}
   if(kind==="zone"){const has=zoneAssets[data.id];$("pMeta").textContent="PHOTO ZONE";$("pTitle").textContent=has?"유리 사진":"유리 사진 자리";$("pDesc").textContent=has?"가운데 별 표시에 서서 인증샷을 찍어 보세요.":"곧 유리 사진이 걸릴 자리예요.";
@@ -947,17 +947,17 @@ const WALL_FRAMES=[];
     const fit=(w,h)=>{pic.scale.set(w/FW,h/FH,1);fr.scale.set((w+.36)/(FW+.36),(h+.36)/(FH+.36),1);trim.scale.set((w+.12)/(FW+.12),(h+.12)/(FH+.12),1);lamp.position.y=arm.position.y=FY+h/2+.42;lamp.scale.y=w/FW;wash.scale.set((w+2.6)/(FW+2.6),(h+2.8)/(FH+2.8),1)};
     WALL_FRAMES.push({fit,id:"w"+(side<0?"l":"r")+k,i:"w"+(side<0?"l":"r")+k,pic,side,z,pos:new THREE.Vector3(side*(RHW-1.6),0,z),src:null})}))}
 const SCREEN_FILL=new Set((Array.isArray((window.YUL_PHOTOS||{}).screenFill)?window.YUL_PHOTOS.screenFill:[]).filter(x=>typeof x==="string"));
-const CAKE_SPOT={x:-(HW+RHW)/2,z:RZ0-2.3};
+const CAKE_SPOT={x:-(DOORW/2+RHW)/2,z:RZ0-2.3};
 {const P=window.YUL_PHOTOS||{},list=(Array.isArray(P.cakeWall)?P.cakeWall:[]).filter(u=>typeof u==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp)$/i.test(u)).slice(0,3);
   const FH=3.25,FW=FH*.5625,GAP=.28,Y=3.5,frameM=mat("#1c1a3a",{roughness:.5,metalness:.4});
-  list.forEach((src,i)=>{const g=new THREE.Group();g.position.set(CAKE_SPOT.x+(i-1)*(FW+.3+GAP),0,RZ0);g.rotation.y=Math.PI;scene.add(g);
+  list.forEach((src,i)=>{const g=new THREE.Group();g.position.set(CAKE_SPOT.x+(i-1)*(FW+.3+GAP),0,RZ0-.15);g.rotation.y=Math.PI;scene.add(g);
     const fr=new THREE.Mesh(new THREE.BoxGeometry(FW+.3,FH+.3,.08),frameM);fr.position.set(0,Y,.05);g.add(fr);
     const tr=new THREE.Mesh(new THREE.BoxGeometry(FW+.1,FH+.1,.09),brassM);tr.position.set(0,Y,.056);g.add(tr);
     const pic=new THREE.Mesh(new THREE.PlaneGeometry(FW,FH),new THREE.MeshBasicMaterial({color:"#2a2760"}));pic.position.set(0,Y,.106);g.add(pic);
     loadImg(src).then(im=>{const c=document.createElement("canvas"),ar=im.naturalWidth/im.naturalHeight,fr0=FW/FH;let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0;if(ar>fr0){sw=sh*fr0;sx=(im.naturalWidth-sw)/2}else{sh=sw/fr0;sy=(im.naturalHeight-sh)/2}
       c.width=576;c.height=1024;c.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,576,1024);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;pic.material=new THREE.MeshBasicMaterial({map:t,toneMapped:false})}).catch(()=>{})});
   if(list.length){const st=canvasTex(1400,160,(g,w,h)=>{g.clearRect(0,0,w,h);g.textAlign="center";g.textBaseline="middle";g.font="700 84px 'Gowun Batang', serif";g.shadowColor="rgba(255,150,200,.85)";g.shadowBlur=18;g.fillStyle="#ffd6ea";g.fillText("유리처럼 케이크 먹고 인증샷 📸",w/2,h/2,w-40)});
-    const sg=new THREE.Mesh(new THREE.PlaneGeometry(5.6,.64),new THREE.MeshBasicMaterial({map:st,transparent:true,depthWrite:false,toneMapped:false}));sg.position.set(CAKE_SPOT.x,Y+FH/2+.5,RZ0-.04);sg.rotation.y=Math.PI;scene.add(sg);
+    const sg=new THREE.Mesh(new THREE.PlaneGeometry(5.6,.64),new THREE.MeshBasicMaterial({map:st,transparent:true,depthWrite:false,toneMapped:false}));sg.position.set(CAKE_SPOT.x,Y+FH/2+.5,RZ0-.19);sg.rotation.y=Math.PI;scene.add(sg);
     const ring=new THREE.Mesh(new THREE.RingGeometry(.62,.7,48),new THREE.MeshBasicMaterial({color:"#f6e6b8",transparent:true,opacity:.85,toneMapped:false}));ring.rotation.x=-Math.PI/2;ring.position.set(CAKE_SPOT.x,.03,CAKE_SPOT.z);scene.add(ring);
     const pc=document.createElement("canvas");pc.width=pc.height=128;{const pg=pc.getContext("2d"),gr=pg.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(255,230,215,.8)");gr.addColorStop(.45,"rgba(255,180,210,.35)");gr.addColorStop(1,"rgba(0,0,0,0)");pg.fillStyle=gr;pg.fillRect(0,0,128,128)}
     const pool=new THREE.Mesh(new THREE.CircleGeometry(1.8,40),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(pc),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));pool.rotation.x=-Math.PI/2;pool.position.set(CAKE_SPOT.x,.025,CAKE_SPOT.z);scene.add(pool)}}
