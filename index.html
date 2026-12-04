@@ -506,7 +506,7 @@ ZONE_FRAMES.forEach(f=>{const grp=new THREE.Group();grp.position.set(f.s*(HW-.01
     g.fillStyle="#c9cff0";g.textAlign="center";g.font="600 30px 'IBM Plex Sans KR', sans-serif";g.fillText(f.label,w/2,h/2)});
   f.emptyMat=new THREE.MeshBasicMaterial({map:zt,toneMapped:false});
   f.pic=new THREE.Mesh(new THREE.PlaneGeometry(W2,H2),f.emptyMat);f.pic.position.set(0,CY,.14);grp.add(f.pic);
-  f.fit=(w,h)=>{f.pic.scale.set(w/W2,h/H2,1);o.scale.set((w+.5)/(W2+.5),(h+.5)/(H2+.5),1);l.scale.set((w+.14)/(W2+.14),(h+.14)/(H2+.14),1)};
+  f.fit=(w,h)=>{f.frameW=w;if(f.placeTag)f.placeTag();f.pic.scale.set(w/W2,h/H2,1);o.scale.set((w+.5)/(W2+.5),(h+.5)/(H2+.5),1);l.scale.set((w+.14)/(W2+.14),(h+.14)/(H2+.14),1)};
   f.spot=new THREE.Vector3(f.s*(HW-2.2),0,f.z)});
 function setZoneAsset(id,a){const f=ZONE_FRAMES.find(x=>x.id===id);if(!f||zoneAssets[id]===a)return;zoneAssets[id]=a;
   if(!a){if(f.pic.material!==f.emptyMat){f.pic.material.dispose();f.pic.material=f.emptyMat}return}
@@ -530,12 +530,12 @@ function zoneTitle(){const t=canvasTex(1024,160,(g,w,h)=>{g.textAlign="center";g
     g.shadowColor="rgba(255,226,160,.55)";g.shadowBlur=16;g.fillStyle="#f6e6b8";g.fillText("PHOTO ZONE",w/2,112,w-40)});
   ZONE_FRAMES.forEach(f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.82),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;m.position.set(f.s*(HW-.03),5.35,(f.z+f.spotZ)/2);scene.add(m);letters.push(m)});
   const TAGS={zone:"#12월엔_권유리_생각만_하자",zone2:"#VisualCenterYURIday"};
-  ZONE_FRAMES.forEach(f=>{const txt=TAGS[f.id]||"";
-    const bt=canvasTex(1024,160,(g,w,h)=>{g.clearRect(0,0,w,h);g.textAlign="center";g.textBaseline="middle";let fs=78;g.font=`700 ${fs}px 'Gowun Batang', serif`;
-      while(g.measureText(txt).width>w-60&&fs>30){fs-=2;g.font=`700 ${fs}px 'Gowun Batang', serif`}
-      g.shadowColor="rgba(255,150,200,.85)";g.shadowBlur=18;g.fillStyle="#ffd6ea";g.fillText(txt,w/2,h/2)});
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(2.7,.42),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;
-    m.position.set(f.s*(HW-.035),2.05,f.spotZ-.7);scene.add(m);letters.push(m)})}
+  ZONE_FRAMES.forEach(f=>{const txt=TAGS[f.id]||"",FS=72,mc=document.createElement("canvas").getContext("2d");mc.font=`700 ${FS}px 'Gowun Batang', serif`;
+    const cw=Math.ceil(mc.measureText(txt).width)+48,ch=120,PH=.46,PW=PH*cw/ch;
+    const bt=canvasTex(cw,ch,(g,w,h)=>{g.clearRect(0,0,w,h);g.textAlign="center";g.textBaseline="middle";g.font=`700 ${FS}px 'Gowun Batang', serif`;
+      g.shadowColor="rgba(255,150,200,.85)";g.shadowBlur=16;g.fillStyle="#ffd6ea";g.fillText(txt,w/2,h/2)});
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;
+    f.placeTag=()=>m.position.set(f.s*(HW-.035),2.1,f.z-((f.frameW||3.12)+.5)/2-.12-PW/2);f.placeTag();scene.add(m);letters.push(m)})}
 
 /* ---------- 만남의 장소 (케이크 방 오른쪽 벽): 벤치 ---------- */
 const SEATS=[],BENCH_DZ=[],BENCHES=[],BENCH_L=6.2;
