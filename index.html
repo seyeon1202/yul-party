@@ -973,7 +973,7 @@ const SELFIE={x:10.6,z:RZ0-2.1},selfie={rt:null,cam:null};
   const lens=new THREE.Mesh(new THREE.CircleGeometry(.045,16),new THREE.MeshBasicMaterial({color:"#1a1a1a"}));lens.position.set(px-.18,PY+PH/2-.17,WZ-.097);lens.rotation.y=Math.PI;scene.add(lens);
   const spk=new THREE.Mesh(new THREE.PlaneGeometry(.32,.035),new THREE.MeshBasicMaterial({color:"#2a2a2a"}));spk.position.set(px+.05,PY+PH/2-.17,WZ-.097);spk.rotation.y=Math.PI;scene.add(spk);
   selfie.cam=new THREE.PerspectiveCamera(52,SW/SH,.1,60);selfie.cam.position.set(px,1.55,WZ-.3);selfie.cam.lookAt(SELFIE.x,.32,SELFIE.z);
-  const tapes=[addTape(px+.05,PY+PH/2+.13,3.65,.74,.03,"↓어차피 잘될 사람↓",.12),addTape(px-.1,PY-PH/2+.05,2.9,.48,-.05,"",.12)];
+  const tapes=[addTape(px+.05,PY+PH/2+.13,3.65,.74,.03,"↓어차피 잘될 만두↓",.12),addTape(px-.1,PY-PH/2+.05,2.9,.48,-.05,"",.12)];
   if(document.fonts&&document.fonts.load)document.fonts.load("110px 'Nanum Pen Script'").then(()=>{const a=tapes[0];const t=tapeTex(a.txt);a.m.material.map.dispose();a.m.material.map=t;a.m.material.needsUpdate=true}).catch(()=>{});
   // 옆 사진 (테이프로 붙인 느낌)
   const src=(window.YUL_PHOTOS||{}).selfieWall;
