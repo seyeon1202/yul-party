@@ -497,7 +497,7 @@ function streamPhotos(){const pz=player.position.z;photoSlots.forEach(sl=>{if(!s
 const zoneAssets={};
 const ZONE_FRAMES=[{id:"zone",s:-1,z:15,spotZ:12.3,label:"유리 사진 자리"},{id:"zone2",s:1,z:15,spotZ:12.3,label:"유리 사진 자리"}];
 const zoneSpotX=f=>f.s*(HW-2.1);
-ZONE_FRAMES.forEach(f=>{const wash=new THREE.Mesh(new THREE.PlaneGeometry(6.4,6.4),washM);wash.rotation.y=-f.s*Math.PI/2;wash.position.set(f.s*(HW-.02),3.1,(f.z+f.spotZ)/2);scene.add(wash)});
+ZONE_FRAMES.forEach(f=>{const wash=new THREE.Mesh(new THREE.PlaneGeometry(6.4,6.4),washM);wash.rotation.y=-f.s*Math.PI/2;wash.position.set(f.s*(HW-.02),3.1,(f.z+f.spotZ)/2);scene.add(wash);f.wash=wash});
 ZONE_FRAMES.forEach(f=>{const grp=new THREE.Group();grp.position.set(f.s*(HW-.01),0,f.z);grp.rotation.y=-f.s*Math.PI/2;scene.add(grp);
   const W2=3.12,H2=3.9,CY=2.55;
   const o=new THREE.Mesh(new THREE.BoxGeometry(W2+.5,H2+.5,.12),outerM);o.position.set(0,CY,.06);grp.add(o);
@@ -528,14 +528,14 @@ function meetTitle(){const t=canvasTex(1280,220,(g,w,h)=>{g.textAlign="center";g
   const m=new THREE.Mesh(new THREE.PlaneGeometry(9,1.55),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-Math.PI/2;m.position.set(RHW-.03,3.3,CAKEZ);scene.add(m);letters.push(m)}
 function zoneTitle(){const t=canvasTex(1024,160,(g,w,h)=>{g.textAlign="center";g.font="600 96px 'Cormorant Garamond', 'Gowun Batang', serif";try{g.letterSpacing="20px"}catch(e){}
     g.shadowColor="rgba(255,226,160,.55)";g.shadowBlur=16;g.fillStyle="#f6e6b8";g.fillText("PHOTO ZONE",w/2,112,w-40)});
-  ZONE_FRAMES.forEach(f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.82),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;m.position.set(f.s*(HW-.03),5.35,(f.z+f.spotZ)/2);scene.add(m);letters.push(m)});
+  ZONE_FRAMES.forEach(f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.82),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;m.position.set(f.s*(HW-.03),5.35,(f.z+f.spotZ)/2);scene.add(m);letters.push(m);f.sign=m});
   const TAGS={zone:"#12월엔_권유리_생각만_하자",zone2:"#VisualCenterYURIday"},TAG_H={zone:.39,zone2:.46};
   ZONE_FRAMES.forEach(f=>{const txt=TAGS[f.id]||"",FS=72,mc=document.createElement("canvas").getContext("2d");mc.font=`700 ${FS}px 'Gowun Batang', serif`;
     const cw=Math.ceil(mc.measureText(txt).width)+48,ch=120,PH=TAG_H[f.id]||.46,PW=PH*cw/ch;
     const bt=canvasTex(cw,ch,(g,w,h)=>{g.clearRect(0,0,w,h);g.textAlign="center";g.textBaseline="middle";g.font=`700 ${FS}px 'Gowun Batang', serif`;
       g.shadowColor="rgba(255,150,200,.85)";g.shadowBlur=16;g.fillStyle="#ffd6ea";g.fillText(txt,w/2,h/2)});
     const m=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;
-    f.placeTag=()=>m.position.set(f.s*(HW-.035),2.1,f.z-((f.frameW||3.12)+.5)/2-.12-PW/2);f.placeTag();scene.add(m);letters.push(m)})}
+    f.placeTag=()=>{const tz=f.z-((f.frameW||3.12)+.5)/2-.12-PW/2;m.position.set(f.s*(HW-.035),2.1,tz);const lo=tz-PW/2-.25,hi=f.z+((f.frameW||3.12)+.5)/2+.45,cz=(lo+hi)/2;if(f.wash){f.wash.scale.x=(hi-lo)/6.4;f.wash.position.z=cz}if(f.sign)f.sign.position.z=cz};f.placeTag();scene.add(m);letters.push(m)})}
 
 /* ---------- 만남의 장소 (케이크 방 오른쪽 벽): 벤치 ---------- */
 const SEATS=[],BENCH_DZ=[],BENCHES=[],BENCH_L=6.2;
