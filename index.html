@@ -949,7 +949,7 @@ const WALL_FRAMES=[];
 const SCREEN_FILL=new Set((Array.isArray((window.YUL_PHOTOS||{}).screenFill)?window.YUL_PHOTOS.screenFill:[]).filter(x=>typeof x==="string"));
 const CAKE_SPOT={x:-(DOORW/2+RHW)/2,z:RZ0-2.3};
 {const src=(window.YUL_PHOTOS||{}).frontWall;if(typeof src==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp)$/i.test(src)){
-  const g=new THREE.Group();g.position.set(RHW-.02,0,-2);g.rotation.y=-Math.PI/2;scene.add(g);const Y=3.1,MW=4.2,MH=3.1;
+  const g=new THREE.Group();g.position.set(RHW-.02,0,-2);g.rotation.y=-Math.PI/2;scene.add(g);const Y=3.1,MW=2.9,MH=3.4;
   const fr=new THREE.Mesh(new THREE.BoxGeometry(1,1,.08),mat("#1c1a3a",{roughness:.5,metalness:.4})),tr=new THREE.Mesh(new THREE.BoxGeometry(1,1,.09),brassM),pic=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:"#2a2760"}));
   fr.position.set(0,Y,.05);tr.position.set(0,Y,.056);pic.position.set(0,Y,.106);g.add(fr,tr,pic);
   const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1,10),brassM);lamp.rotation.z=Math.PI/2;g.add(lamp);
