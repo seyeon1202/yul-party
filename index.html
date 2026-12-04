@@ -64,7 +64,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tile[aria-pressed="true"] svg{color:#ff8fc4}
 #where{display:none!important}
 @media (max-width:560px){
-  .title{padding:8px 11px 9px;gap:1px;width:min(250px,100%)}
+  .title{padding:8px 11px 9px;gap:1px;width:fit-content;max-width:100%}
+  .title .my-row .tile{white-space:nowrap}
   .title h1{font-size:14px}
   .title .row{font-size:10px;gap:7px}
   .my-row{margin-top:6px;padding-top:6px;gap:5px}
