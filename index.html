@@ -638,7 +638,8 @@ const FLOWER_G=(()=>{const pts=[[0,-.38],[.38,-.38],[.5,-.3],[.57,-.12],[.56,.05
     pos.setXYZ(k,Math.cos(th)*rr,yy,Math.sin(th)*rr)}
   geo.computeVertexNormals();return geo})();
 const GARNISH_M=new THREE.MeshStandardMaterial({color:"#ff8a3d",roughness:.5,emissive:"#ff8a3d",emissiveIntensity:.3});
-const _ray=new THREE.Raycaster();
+const _ray=new THREE.Raycaster();const YUM_EYE_G=new THREE.TorusGeometry(.05,.016,6,14,Math.PI),YUM_TONGUE_G=new THREE.SphereGeometry(.046,14,10),YUM_TONGUE_M=new THREE.MeshBasicMaterial({color:"#ff5c86"});
+function setYum(av,on){const u=av.userData;if(!u.yumP||u.yumOn===on)return;u.yumOn=on;u.yumP.forEach(m=>m.visible=on);(u.eyes||[]).forEach(m=>m.visible=!on)}
 function buildBody(av,shape){const u=av.userData;(u.parts||[]).forEach(m=>u.bob.remove(m));u.parts=[];const add=m=>{u.bob.add(m);u.parts.push(m)};
   const geo=shape==="gyoza"?GYOZA_G:shape==="flower"?FLOWER_G:DUMPLING_G;
   const body=new THREE.Mesh(geo,u.dough);body.position.y=.38;add(body);
@@ -648,9 +649,11 @@ function buildBody(av,shape){const u=av.userData;(u.parts||[]).forEach(m=>u.bob.
   const surf=(x,y)=>{_ray.set(new THREE.Vector3(x,y-.38,3),new THREE.Vector3(0,0,-1));const h=_ray.intersectObject(probe)[0];return h?h.point.z:null};
   const face=(m,x,y,lift)=>{let z=surf(x,y);if(z===null)z=surf(x+.04,y)??surf(x,y+.03)??surf(.115,y+.055);if(z===null)return;m.position.set(x,y,z+lift);m.lookAt(x*2,.38+(y-.38)*2,(z+lift)*2+.5);add(m)};
   const ey=shape==="gyoza"?.42:shape==="flower"?.44:.47;
-  [-.115,.115].forEach(x=>{const e=new THREE.Mesh(EYE_G,u.ink);e.scale.set(1,1,.45);face(e,x,ey,.005);
+  u.eyes=[];u.yumP=[];[-.115,.115].forEach(x=>{const e=new THREE.Mesh(EYE_G,u.ink);e.scale.set(1,1,.45);face(e,x,ey,.005);u.eyes.push(e);
+    const ya=new THREE.Mesh(YUM_EYE_G,u.ink);face(ya,x,ey-.015,.008);ya.visible=false;u.yumP.push(ya);
     const b=new THREE.Mesh(BLUSH_G,BLUSH_M);face(b,x*2.6,ey-.1,.004)});
   const mouth=new THREE.Mesh(new THREE.TorusGeometry(.045,.013,6,14,Math.PI),u.ink);face(mouth,0,ey-.055,.008);mouth.rotation.z+=Math.PI;u.mouth=mouth.parent?mouth.position.clone():new THREE.Vector3(0,ey-.055,.5);
+  const tg=new THREE.Mesh(YUM_TONGUE_G,YUM_TONGUE_M);tg.scale.set(1,.8,.45);face(tg,.03,ey-.1,.012);tg.visible=false;u.yumP.push(tg);
   u.shape=shape;if(u.stick)u.stick.position.x=shape==="gyoza"?.9:.74}
 function makeAvatar(tone,name,shape){
   const g=new THREE.Group();const dough=new THREE.MeshPhysicalMaterial({color:doughOf(tone),roughness:.42,clearcoat:.55,clearcoatRoughness:.35,emissive:doughOf(tone),emissiveIntensity:.28,toneMapped:false});
@@ -673,9 +676,9 @@ function makeSlice(){const g=new THREE.Group();g.add(new THREE.Mesh(SLICE_G,SLIC
 function setSlice(av,on){const u=av.userData;if(on&&!u.slice){const g=new THREE.Group(),sl=makeSlice();sl.position.set(-.206,0,.158);g.add(sl);u.bob.add(g);u.slice=g}
   else if(!on&&u.slice){u.bob.remove(u.slice);u.slice=null}}
 function eatPuff(av){const u=av.userData,now=performance.now();if(u.eat)av.remove(u.eat.g);const g=makeSlice(),w=new THREE.Group();g.position.set(0,-.16,0);w.add(g);w.rotation.y=-2.23;
-  const piv=new THREE.Group();piv.add(w);const m=u.mouth||new THREE.Vector3(0,.42,.5);piv.position.set(m.x,m.y,m.z+.06);av.add(piv);u.eat={g:piv,t0:now};u.puffT=now+3000}
-function hop(av,moving,t,fast){hop0(av,moving,t,fast);const u=av.userData,b=u.bob;if(u.slice){u.slice.position.y=SLICE_Y[u.shape]||1.1;u.slice.rotation.y=t*.9}if(u.tag)u.tag.position.y=u.slice?2.05:1.55;
-  if(u.eat){let pr=(performance.now()-u.eat.t0)/2500;if(u.eatHold){pr=.02+(pr%1)*.22;u.puffT=performance.now()+1000}if(pr>=1){av.remove(u.eat.g);u.eat=null;floatEmoji(av,"😋")}else{const bite=Math.floor(pr*4),f=pr*4-bite,chomp=f<.25?Math.sin(f/.25*Math.PI):0,sc=.75*(1-bite/4)*(1-.12*chomp)*(u.eatHold?1.35:1);
+  const piv=new THREE.Group();piv.add(w);const m=u.mouth||new THREE.Vector3(0,.42,.5);piv.position.set(m.x,m.y-.09,m.z+.06);av.add(piv);u.eat={g:piv,t0:now};u.yum=false;u.yumT=0;u.puffT=now+3000}
+function hop(av,moving,t,fast){hop0(av,moving,t,fast);const u=av.userData,b=u.bob;setYum(av,!!(u.yum||(u.yumT&&performance.now()<u.yumT)));if(u.slice){u.slice.position.y=SLICE_Y[u.shape]||1.1;u.slice.rotation.y=t*.9}if(u.tag)u.tag.position.y=u.slice?2.05:1.55;
+  if(u.eat){let pr=(performance.now()-u.eat.t0)/(u.eatHold?5000:2500);if(u.eatHold&&pr<1)u.puffT=performance.now()+600;if(pr>=1){av.remove(u.eat.g);u.eat=null;floatEmoji(av,"😋");if(u.eatHold)u.yum=true;else u.yumT=performance.now()+2500}else{const bite=Math.floor(pr*4),f=pr*4-bite,chomp=f<.25?Math.sin(f/.25*Math.PI):0,sc=.75*(1-bite/4)*(1-.12*chomp)*(u.eatHold?1.35:1);
     u.eat.g.scale.setScalar(Math.max(.05,sc));u.eat.g.position.x=(u.mouth?u.mouth.x:0)+Math.sin(t*34)*.015;u.eat.g.rotation.z=Math.sin(t*28)*.08;u.eat.g.rotation.x=.25+.15*chomp}}
   if(u.puffT){const left=u.puffT-performance.now();if(left<=0){u.puffT=0;return}const env=Math.min(1,left/400,(2600-left)/250),chew=.75+.25*Math.sin(t*18),k=env*chew;b.scale.x*=1+.24*k;b.scale.z*=1+.24*k;b.scale.y*=1-.06*k}}
 function restyle(av,tone,name,shape){if(shape&&SHAPES[shape]&&av.userData.shape!==shape)buildBody(av,shape);if(av.userData.tone!==tone){av.userData.dough.color.set(doughOf(tone));av.userData.dough.emissive.set(doughOf(tone));av.userData.ink.color.set(inkOf(tone));av.userData.tone=tone}
@@ -750,7 +753,7 @@ function enterShot(data){const port=innerWidth<innerHeight;player.position.set(z
 function enterCakeShot(eat){const port=innerWidth<innerHeight;player.position.set(CAKE_SPOT.x,0,CAKE_SPOT.z);player.rotation.y=Math.PI;frontView=true;camYaw=camYawT=Math.PI;camPitch=camPitchT=0;zoomT=port?1.05:.85;shotOff.set(0,port?0:0,0);$("frontBtn").textContent="뒤에서 보기";
   if(eat){setSlice(player,false);pres.ck=0;pres.ct=Date.now();updEat();eatPuff(player);player.userData.eatHold=true}
   $("chat").hidden=true;document.body.classList.add("shot");current=null;shotShow()}
-function exitShot(){selfieLock=false;if(!document.body.classList.contains("shot"))return;{const u=player.userData;if(u.eatHold){u.eatHold=false;if(u.eat){player.remove(u.eat.g);u.eat=null}u.puffT=0}}document.body.classList.remove("shot");clearTimeout(shotT);zoomT=1;shotOff.set(0,0,0);if(frontView)toggleFront();current=null}
+function exitShot(){selfieLock=false;if(!document.body.classList.contains("shot"))return;{const u=player.userData;if(u.eatHold){u.eatHold=false;if(u.eat){player.remove(u.eat.g);u.eat=null}u.puffT=0}u.yum=false;u.yumT=0;}document.body.classList.remove("shot");clearTimeout(shotT);zoomT=1;shotOff.set(0,0,0);if(frontView)toggleFront();current=null}
 function showPrompt(kind,data){const key=kind+(data?data.i:"");if(current===key)return;current=key;
   const p=$("prompt"),acts=$("pActs");acts.innerHTML="";
   if(!kind){p.hidden=true;$("hint").hidden=false;return}
