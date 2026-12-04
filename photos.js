@@ -27,7 +27,7 @@ window.YUL_PHOTOS = {
     "photos/cake3.jpg",
   ],
 
-  // 광장 입구 쪽 벽 오른편 (케이크 포토존 반대쪽) 액자 1장
+  // 광장 오른쪽 벽, 입구 쪽 끝 (칼라 꽃 사진 옆) 액자 1장
   frontWall: "photos/front1.jpg",
 
   // 광장 벽 액자 8개 (왼쪽 벽 4개 → 오른쪽 벽 4개 순서, 무대 쪽부터)
