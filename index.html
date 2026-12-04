@@ -747,8 +747,8 @@ let shotT=0;const shotOff=new THREE.Vector3();
 function shotShow(){const b=$("shotExit");b.classList.remove("fade");clearTimeout(shotT);shotT=setTimeout(()=>b.classList.add("fade"),2600)}
 function enterShot(data){const port=innerWidth<innerHeight;player.position.set(zoneSpotX(data),0,data.spotZ);player.rotation.y=-data.s*Math.PI/2;frontView=true;camYaw=camYawT=-data.s*(Math.PI/2-(port?.5:.36));zoomT=port?1.1:.86;if(port)shotOff.set(data.s*1.25,0,1.5);else shotOff.set(0,0,0);camPitch=camPitchT=0;$("frontBtn").textContent="뒤에서 보기";
   $("chat").hidden=true;document.body.classList.add("shot");current=null;shotShow()}
-function enterCakeShot(){const port=innerWidth<innerHeight;player.position.set(CAKE_SPOT.x,0,CAKE_SPOT.z);player.rotation.y=Math.PI;frontView=true;camYaw=camYawT=Math.PI;camPitch=camPitchT=0;zoomT=port?1.05:.85;shotOff.set(0,port?0:0,0);$("frontBtn").textContent="뒤에서 보기";
-  setSlice(player,false);pres.ck=0;pres.ct=Date.now();updEat();eatPuff(player);player.userData.eatHold=true;
+function enterCakeShot(eat){const port=innerWidth<innerHeight;player.position.set(CAKE_SPOT.x,0,CAKE_SPOT.z);player.rotation.y=Math.PI;frontView=true;camYaw=camYawT=Math.PI;camPitch=camPitchT=0;zoomT=port?1.05:.85;shotOff.set(0,port?0:0,0);$("frontBtn").textContent="뒤에서 보기";
+  if(eat){setSlice(player,false);pres.ck=0;pres.ct=Date.now();updEat();eatPuff(player);player.userData.eatHold=true}
   $("chat").hidden=true;document.body.classList.add("shot");current=null;shotShow()}
 function exitShot(){if(!document.body.classList.contains("shot"))return;{const u=player.userData;if(u.eatHold){u.eatHold=false;if(u.eat){player.remove(u.eat.g);u.eat=null}u.puffT=0}}document.body.classList.remove("shot");clearTimeout(shotT);zoomT=1;shotOff.set(0,0,0);if(frontView)toggleFront();current=null}
 function showPrompt(kind,data){const key=kind+(data?data.i:"");if(current===key)return;current=key;
@@ -761,8 +761,8 @@ function showPrompt(kind,data){const key=kind+(data?data.i:"");if(current===key)
     if(data.asset)btn("크게 보기",()=>openLightbox(data));
     if(isEditor&&assets){btn(data.asset?"사진 바꾸기":"사진 걸기",()=>pickPhoto(data),!!data.asset);btn("설명 쓰기",()=>openCap(data),true)}}
   if(kind==="cakeshot"){$("pMeta").textContent="PHOTO ZONE";$("pTitle").textContent="유리처럼 케이크 먹고 인증샷";
-    if(player.userData.slice){$("pDesc").textContent="버튼을 누르면 만두가 케이크를 우걱우걱 먹고, 화면의 글씨와 버튼이 사라져요. 그때 캡처해요!";btn("유리처럼 먹기 📸",()=>enterCakeShot())}
-    else $("pDesc").textContent="무대 위 케이크에서 한 조각 받아 오면, 여기서 유리처럼 먹으면서 인증샷을 찍을 수 있어요 🍰"}
+    if(player.userData.slice){$("pDesc").textContent="버튼을 누르면 화면의 글씨와 버튼이 사라져요. 그때 캡처해요!";btn("유리처럼 먹기 📸",()=>enterCakeShot(true));btn("인증샷 찍기 📸",()=>enterCakeShot(false))}
+    else{$("pDesc").textContent="무대 위 케이크에서 한 조각 받아 오면 유리처럼 먹으면서 찍을 수 있어요 🍰";btn("인증샷 찍기 📸",()=>enterCakeShot(false))}}
   if(kind==="spot"){const data2=data;$("pMeta").textContent="PHOTO SPOT · 포토존";$("pTitle").textContent="포토존에서 인증샷";$("pDesc").textContent="버튼을 누르면 화면의 글씨와 버튼이 모두 사라져요. 그때 화면을 캡처해서 남겨요!";
     btn("인증샷 찍기 📸",()=>enterShot(data))}
   if(kind==="zone"){const has=zoneAssets[data.id];$("pMeta").textContent="PHOTO ZONE";$("pTitle").textContent=has?"유리 사진":"유리 사진 자리";$("pDesc").textContent=has?"가운데 별 표시에 서서 인증샷을 찍어 보세요.":"곧 유리 사진이 걸릴 자리예요.";
