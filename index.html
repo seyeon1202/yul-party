@@ -498,6 +498,13 @@ const zoneAssets={};
 const ZONE_FRAMES=[{id:"zone",s:-1,z:15,spotZ:12.3,label:"유리 사진 자리"},{id:"zone2",s:1,z:15,spotZ:12.3,label:"유리 사진 자리"}];
 const zoneSpotX=f=>f.s*(HW-2.1);
 ZONE_FRAMES.forEach(f=>{const wash=new THREE.Mesh(new THREE.PlaneGeometry(6.4,6.4),washM);wash.rotation.y=-f.s*Math.PI/2;wash.position.set(f.s*(HW-.02),3.1,(f.z+f.spotZ)/2);wash.visible=false;scene.add(wash);f.wash=wash});
+{const pc=document.createElement("canvas");pc.width=pc.height=256;const pg=pc.getContext("2d"),gr=pg.createRadialGradient(128,128,0,128,128,128);
+  gr.addColorStop(0,"rgba(255,240,220,.85)");gr.addColorStop(.4,"rgba(255,190,220,.4)");gr.addColorStop(1,"rgba(0,0,0,0)");pg.fillStyle=gr;pg.fillRect(0,0,256,256);
+  const poolT=new THREE.CanvasTexture(pc);
+  ZONE_FRAMES.forEach(f=>{const x=zoneSpotX(f);
+    const pool=new THREE.Mesh(new THREE.CircleGeometry(2,40),new THREE.MeshBasicMaterial({map:poolT,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));
+    pool.rotation.x=-Math.PI/2;pool.position.set(x,.025,f.spotZ);scene.add(pool);
+    const pl=new THREE.PointLight("#ffe2ee",1.8,5.5,2);pl.position.set(x+f.s*-.4,2.8,f.spotZ);scene.add(pl)})}
 ZONE_FRAMES.forEach(f=>{const grp=new THREE.Group();grp.position.set(f.s*(HW-.01),0,f.z);grp.rotation.y=-f.s*Math.PI/2;scene.add(grp);
   const W2=3.12,H2=3.9,CY=2.55;
   const o=new THREE.Mesh(new THREE.BoxGeometry(W2+.5,H2+.5,.12),outerM);o.position.set(0,CY,.06);grp.add(o);
