@@ -435,7 +435,7 @@ const starLayers=[];
     sp.position.set(r*Math.cos(el)*Math.sin(az),r*Math.sin(el),-r*Math.cos(el)*Math.cos(az));const k=40+Math.random()*45;sp.scale.set(k,k*.7,1);sky.add(sp)}}
 // sparkles drifting just above the corridor
 const sparkM=new THREE.PointsMaterial({map:dotTex,size:.5,transparent:true,depthWrite:false,toneMapped:false,vertexColors:true,blending:THREE.AdditiveBlending});
-{const n=420,pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*CW*1.6;pos[i*3+1]=5.6+Math.random()*5;pos[i*3+2]=Z0-Math.random()*(Z0-ZEND)}
+{const n=200,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const z=Z0-Math.random()*(Z0-ZEND);pos[i*3]=(Math.random()-.5)*(z<RZ0?RHW*2:CW)*1.4;pos[i*3+1]=(z<RZ0?STH+17.3:7)+Math.random()*5;pos[i*3+2]=z}
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setAttribute("color",new THREE.BufferAttribute(starColors(n),3));scene.add(new THREE.Points(g,sparkM))}
 // 반달: 복도 끝 오른쪽 하늘
 const moonTex=canvasTex(256,256,(g,w,h)=>{g.translate(128,128);
