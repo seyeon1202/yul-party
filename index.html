@@ -957,7 +957,7 @@ const SELFIE={x:10.6,z:RZ0-2.1},selfie={rt:null,cam:null};
     g.fillStyle="rgba(255,255,255,.12)";g.fillRect(0,60,w,18);if(txt){g.fillStyle="#141414";g.textAlign="center";g.textBaseline="middle";g.font="110px 'Nanum Pen Script', 'Gowun Batang', cursive";g.fillText(txt,w/2,h/2+6,w-60)}});
   const addTape=(x,y,w,h,rot,txt,z)=>{const t=tapeTex(txt),m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}));m.position.set(x,y,WZ-(z||.09));m.rotation.set(0,Math.PI,rot);scene.add(m);return {m,t,txt,w,h}};
   // 폰
-  const PW=1.45,PH=2.75,PY=2.85,px=SELFIE.x;
+  const PW=1.68,PH=3.18,PY=2.98,px=SELFIE.x;
   const body=new THREE.Mesh(new THREE.BoxGeometry(PW,PH,.09),new THREE.MeshStandardMaterial({color:"#f3ece2",roughness:.35,metalness:.3}));body.position.set(px,PY,WZ-.05);scene.add(body);
   const rim=new THREE.Mesh(new THREE.BoxGeometry(PW+.04,PH+.04,.07),new THREE.MeshStandardMaterial({color:"#e6c9a0",roughness:.3,metalness:.7}));rim.position.set(px,PY,WZ-.04);scene.add(rim);
   const SW=PW-.16,SH=PH-.62;selfie.rt=new THREE.WebGLRenderTarget(360,Math.round(360*SH/SW));selfie.rt.texture.encoding=THREE.sRGBEncoding;
@@ -970,14 +970,14 @@ const SELFIE={x:10.6,z:RZ0-2.1},selfie={rt:null,cam:null};
   const lens=new THREE.Mesh(new THREE.CircleGeometry(.045,16),new THREE.MeshBasicMaterial({color:"#1a1a1a"}));lens.position.set(px-.18,PY+PH/2-.17,WZ-.097);lens.rotation.y=Math.PI;scene.add(lens);
   const spk=new THREE.Mesh(new THREE.PlaneGeometry(.32,.035),new THREE.MeshBasicMaterial({color:"#2a2a2a"}));spk.position.set(px+.05,PY+PH/2-.17,WZ-.097);spk.rotation.y=Math.PI;scene.add(spk);
   selfie.cam=new THREE.PerspectiveCamera(52,SW/SH,.1,60);selfie.cam.position.set(px,1.55,WZ-.3);selfie.cam.lookAt(SELFIE.x,.32,SELFIE.z);
-  const tapes=[addTape(px+.05,PY+PH/2+.12,3.1,.62,.03,"↓어차피 잘될 사람↓",.12),addTape(px-.1,PY-PH/2+.05,2.4,.42,-.05,"",.12)];
+  const tapes=[addTape(px+.05,PY+PH/2+.13,3.5,.7,.03,"↓어차피 잘될 사람↓",.12),addTape(px-.1,PY-PH/2+.05,2.7,.46,-.05,"",.12)];
   if(document.fonts&&document.fonts.load)document.fonts.load("110px 'Nanum Pen Script'").then(()=>{const a=tapes[0];const t=tapeTex(a.txt);a.m.material.map.dispose();a.m.material.map=t;a.m.material.needsUpdate=true}).catch(()=>{});
   // 옆 사진 (테이프로 붙인 느낌)
   const src=(window.YUL_PHOTOS||{}).selfieWall;
-  if(typeof src==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp)$/i.test(src)){const qx=5.9,QH=3.3,QW=QH*.75,QY=2.75;
+  if(typeof src==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp)$/i.test(src)){const qx=7.0,QH=3.8,QW=QH*.75,QY=2.9;
     const pic=new THREE.Mesh(new THREE.PlaneGeometry(QW,QH),new THREE.MeshBasicMaterial({color:"#2a2760"}));pic.position.set(qx,QY,WZ-.03);pic.rotation.set(0,Math.PI,.015);scene.add(pic);
     const bd=new THREE.Mesh(new THREE.PlaneGeometry(QW+.16,QH+.16),new THREE.MeshBasicMaterial({color:"#fbf6ee"}));bd.position.set(qx,QY,WZ-.02);bd.rotation.set(0,Math.PI,.015);scene.add(bd);
-    addTape(qx-QW/2+.15,QY+QH/2,.9,.3,.6,"",.05);addTape(qx+QW/2-.15,QY+QH/2,.9,.3,-.6,"",.05);
+    addTape(qx-QW/2+.17,QY+QH/2,1.02,.34,.6,"",.05);addTape(qx+QW/2-.17,QY+QH/2,1.02,.34,-.6,"",.05);
     loadImg(src).then(im=>{const c=document.createElement("canvas"),iw=im.naturalWidth,ih=im.naturalHeight,fr0=QW/QH;let sw=iw,sh=ih,sx=0,sy=0;if(iw/ih>fr0){sw=ih*fr0;sx=(iw-sw)/2}else{sh=iw/fr0;sy=(ih-sh)/2}
       c.width=720;c.height=960;c.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,720,960);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;pic.material=new THREE.MeshBasicMaterial({map:t,toneMapped:false})}).catch(()=>{})}
   // 바닥 표시
