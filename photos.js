@@ -20,6 +20,13 @@ window.YUL_PHOTOS = {
   screenZoom: {
   },
 
+  // 광장 입구 쪽 벽 "유리처럼 케이크 먹기" 포토존 사진 3장
+  cakeWall: [
+    "photos/cake1.jpg",
+    "photos/cake2.jpg",
+    "photos/cake3.jpg",
+  ],
+
   // 광장 벽 액자 8개 (왼쪽 벽 4개 → 오른쪽 벽 4개 순서, 무대 쪽부터)
   // 비워 두면 전광판 사진으로 채워져요
   wall: [
