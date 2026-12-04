@@ -8,17 +8,17 @@ window.YUL_PHOTOS = {
   // 전광판 사진 (최대 20장, 적은 순서대로 10초씩 나와요)
   screen: [
     "photos/screen2.jpg",
-    "photos/screen3.jpg",
     "photos/screen4.jpg",
     "photos/screen6.jpg",
   ],
 
-  // 광장 벽 액자 6개 (왼쪽 벽 3개 → 오른쪽 벽 3개 순서, 무대 쪽부터)
+  // 광장 벽 액자 8개 (왼쪽 벽 4개 → 오른쪽 벽 4개 순서, 무대 쪽부터)
   // 비워 두면 전광판 사진으로 채워져요
   wall: [
     "photos/wall1.jpg",
     "photos/wall2.jpg",
     "photos/screen1.jpg",
+    "photos/screen3.jpg",
     "photos/wall4.jpg",
     "photos/wall5.jpg",
     "photos/wall6.jpg",

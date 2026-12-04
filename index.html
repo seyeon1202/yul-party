@@ -529,9 +529,9 @@ function meetTitle(){const t=canvasTex(1280,220,(g,w,h)=>{g.textAlign="center";g
 function zoneTitle(){const t=canvasTex(1024,160,(g,w,h)=>{g.textAlign="center";g.font="600 96px 'Cormorant Garamond', 'Gowun Batang', serif";try{g.letterSpacing="20px"}catch(e){}
     g.shadowColor="rgba(255,226,160,.55)";g.shadowBlur=16;g.fillStyle="#f6e6b8";g.fillText("PHOTO ZONE",w/2,112,w-40)});
   ZONE_FRAMES.forEach(f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.82),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;m.position.set(f.s*(HW-.03),5.35,(f.z+f.spotZ)/2);scene.add(m);letters.push(m)});
-  const TAGS={zone:"#12월엔_권유리_생각만_하자",zone2:"#VisualCenterYURIday"};
+  const TAGS={zone:"#12월엔_권유리_생각만_하자",zone2:"#VisualCenterYURIday"},TAG_H={zone:.36,zone2:.46};
   ZONE_FRAMES.forEach(f=>{const txt=TAGS[f.id]||"",FS=72,mc=document.createElement("canvas").getContext("2d");mc.font=`700 ${FS}px 'Gowun Batang', serif`;
-    const cw=Math.ceil(mc.measureText(txt).width)+48,ch=120,PH=.46,PW=PH*cw/ch;
+    const cw=Math.ceil(mc.measureText(txt).width)+48,ch=120,PH=TAG_H[f.id]||.46,PW=PH*cw/ch;
     const bt=canvasTex(cw,ch,(g,w,h)=>{g.clearRect(0,0,w,h);g.textAlign="center";g.textBaseline="middle";g.font=`700 ${FS}px 'Gowun Batang', serif`;
       g.shadowColor="rgba(255,150,200,.85)";g.shadowBlur=16;g.fillStyle="#ffd6ea";g.fillText(txt,w/2,h/2)});
     const m=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;
@@ -886,7 +886,7 @@ const WALL_FRAMES=[];
 {const FW=2.6,FH=3.25,FY=3.1,frameM=mat("#1c1a3a",{roughness:.5,metalness:.4}),emptyM=new THREE.MeshBasicMaterial({color:"#2a2760"});
   const glowC=document.createElement("canvas");glowC.width=glowC.height=128;{const g=glowC.getContext("2d"),gr=g.createRadialGradient(64,40,0,64,64,64);gr.addColorStop(0,"rgba(255,236,200,.85)");gr.addColorStop(.5,"rgba(255,200,230,.25)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,128,128)}
   const glowT=new THREE.CanvasTexture(glowC);
-  [-1,1].forEach(side=>[-26,-18.5,-11].forEach((z,k)=>{const g=new THREE.Group();g.position.set(side*(RHW-.02),0,z);g.rotation.y=-side*Math.PI/2;scene.add(g);
+  [-1,1].forEach(side=>[-28,-21.5,-15,-8.5].forEach((z,k)=>{const g=new THREE.Group();g.position.set(side*(RHW-.02),0,z);g.rotation.y=-side*Math.PI/2;scene.add(g);
     const wash=new THREE.Mesh(new THREE.PlaneGeometry(FW+2.6,FH+2.8),new THREE.MeshBasicMaterial({map:glowT,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));wash.position.set(0,FY+.5,.01);g.add(wash);
     const fr=new THREE.Mesh(new THREE.BoxGeometry(FW+.36,FH+.36,.1),frameM);fr.position.set(0,FY,.06);g.add(fr);
     const trim=new THREE.Mesh(new THREE.BoxGeometry(FW+.12,FH+.12,.11),brassM);trim.position.set(0,FY,.065);g.add(trim);
@@ -901,7 +901,7 @@ const WALL_FRAMES=[];
   ZONE_FRAMES.forEach(f=>{if(ok(P[f.id]))setZoneAsset(f.id,P[f.id])});
   /* 광장 벽 액자 6개: photos.js의 wall 사진, 없으면 전광판 사진으로 채워요 */
   const wallList=(Array.isArray(P.wall)?P.wall:[]).filter(ok),fallback=(Array.isArray(P.screen)?P.screen:[]).filter(ok);
-  WALL_FRAMES.forEach((f,i)=>{const src=wallList[i]||fallback[i%Math.max(1,fallback.length)];if(!src)return;f.src=src;
+  WALL_FRAMES.forEach((f,i)=>{const src=wallList.length?(wallList[i]||""):fallback[i%Math.max(1,fallback.length)];if(!src)return;f.src=src;
     loadImg(src).then(im=>{const ar=im.naturalWidth/im.naturalHeight,MW=2.9,MH=3.4;let w=MW,h=MW/ar;if(h>MH){h=MH;w=MH*ar}
       const c=document.createElement("canvas"),k=Math.min(1,1024/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
       const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;f.pic.material=new THREE.MeshBasicMaterial({map:t,toneMapped:false});f.fit(w,h)}).catch(()=>{})})}
