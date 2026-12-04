@@ -529,7 +529,7 @@ function meetTitle(){const t=canvasTex(1280,220,(g,w,h)=>{g.textAlign="center";g
 function zoneTitle(){const t=canvasTex(1024,160,(g,w,h)=>{g.textAlign="center";g.font="600 96px 'Cormorant Garamond', 'Gowun Batang', serif";try{g.letterSpacing="20px"}catch(e){}
     g.shadowColor="rgba(255,226,160,.55)";g.shadowBlur=16;g.fillStyle="#f6e6b8";g.fillText("PHOTO ZONE",w/2,112,w-40)});
   ZONE_FRAMES.forEach(f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.82),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;m.position.set(f.s*(HW-.03),5.35,(f.z+f.spotZ)/2);scene.add(m);letters.push(m)});
-  const TAGS={zone:"#12월엔_권유리_생각만_하자",zone2:"#VisualCenterYURIday"},TAG_H={zone:.36,zone2:.46};
+  const TAGS={zone:"#12월엔_권유리_생각만_하자",zone2:"#VisualCenterYURIday"},TAG_H={zone:.39,zone2:.46};
   ZONE_FRAMES.forEach(f=>{const txt=TAGS[f.id]||"",FS=72,mc=document.createElement("canvas").getContext("2d");mc.font=`700 ${FS}px 'Gowun Batang', serif`;
     const cw=Math.ceil(mc.measureText(txt).width)+48,ch=120,PH=TAG_H[f.id]||.46,PW=PH*cw/ch;
     const bt=canvasTex(cw,ch,(g,w,h)=>{g.clearRect(0,0,w,h);g.textAlign="center";g.textBaseline="middle";g.font=`700 ${FS}px 'Gowun Batang', serif`;

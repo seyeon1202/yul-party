@@ -22,6 +22,7 @@ window.YUL_PHOTOS = {
     "photos/wall4.jpg",
     "photos/wall5.jpg",
     "photos/wall6.jpg",
+    "photos/wall8.jpg",
   ],
 
   // 입구 포토존 왼쪽 액자
