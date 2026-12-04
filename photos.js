@@ -14,9 +14,13 @@ window.YUL_PHOTOS = {
 
   // 전광판에서 화면에 꽉 차게(살짝 확대해서) 보여줄 사진
   screenFill: [
-    "photos/screen7.jpg",
     "photos/screen4.jpg",
   ],
+
+  // 전광판에서 조금 작게(축소해서) 보여줄 사진: "파일": 크기(1이 기본)
+  screenZoom: {
+    "photos/screen7.jpg": 0.8,
+  },
 
   // 광장 벽 액자 8개 (왼쪽 벽 4개 → 오른쪽 벽 4개 순서, 무대 쪽부터)
   // 비워 두면 전광판 사진으로 채워져요
