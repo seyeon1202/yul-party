@@ -949,7 +949,7 @@ const WALL_FRAMES=[];
 const SCREEN_FILL=new Set((Array.isArray((window.YUL_PHOTOS||{}).screenFill)?window.YUL_PHOTOS.screenFill:[]).filter(x=>typeof x==="string"));
 const CAKE_SPOT={x:-(DOORW/2+RHW)/2,z:RZ0-2.3};
 {const P=window.YUL_PHOTOS||{},list=(Array.isArray(P.cakeWall)?P.cakeWall:[]).filter(u=>typeof u==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp)$/i.test(u)).slice(0,3);
-  const FH=3.25,FW=FH*.5625,GAP=.28,Y=3.15,frameM=mat("#1c1a3a",{roughness:.5,metalness:.4});
+  const FH=3.25,FW=FH*.5625,GAP=.28,Y=2.85,frameM=mat("#1c1a3a",{roughness:.5,metalness:.4});
   list.forEach((src,i)=>{const g=new THREE.Group();g.position.set(CAKE_SPOT.x+(i-1)*(FW+.3+GAP),0,RZ0-.15);g.rotation.y=Math.PI;scene.add(g);
     const fr=new THREE.Mesh(new THREE.BoxGeometry(FW+.3,FH+.3,.08),frameM);fr.position.set(0,Y,.05);g.add(fr);
     const tr=new THREE.Mesh(new THREE.BoxGeometry(FW+.1,FH+.1,.09),brassM);tr.position.set(0,Y,.056);g.add(tr);
