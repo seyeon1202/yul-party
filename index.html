@@ -497,7 +497,7 @@ function streamPhotos(){const pz=player.position.z;photoSlots.forEach(sl=>{if(!s
 const zoneAssets={};
 const ZONE_FRAMES=[{id:"zone",s:-1,z:15,spotZ:12.3,label:"유리 사진 자리"},{id:"zone2",s:1,z:15,spotZ:12.3,label:"유리 사진 자리"}];
 const zoneSpotX=f=>f.s*(HW-2.1);
-ZONE_FRAMES.forEach(f=>{const wash=new THREE.Mesh(new THREE.PlaneGeometry(6.4,6.4),washM);wash.rotation.y=-f.s*Math.PI/2;wash.position.set(f.s*(HW-.02),3.1,(f.z+f.spotZ)/2);scene.add(wash);f.wash=wash});
+ZONE_FRAMES.forEach(f=>{const wash=new THREE.Mesh(new THREE.PlaneGeometry(6.4,6.4),washM);wash.rotation.y=-f.s*Math.PI/2;wash.position.set(f.s*(HW-.02),3.1,(f.z+f.spotZ)/2);wash.visible=false;scene.add(wash);f.wash=wash});
 ZONE_FRAMES.forEach(f=>{const grp=new THREE.Group();grp.position.set(f.s*(HW-.01),0,f.z);grp.rotation.y=-f.s*Math.PI/2;scene.add(grp);
   const W2=3.12,H2=3.9,CY=2.55;
   const o=new THREE.Mesh(new THREE.BoxGeometry(W2+.5,H2+.5,.12),outerM);o.position.set(0,CY,.06);grp.add(o);
