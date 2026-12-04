@@ -16,13 +16,13 @@ window.YUL_PHOTOS = {
   // 비워 두면 전광판 사진으로 채워져요
   wall: [
     "photos/wall1.jpg",
-    "photos/wall2.jpg",
     "photos/screen1.jpg",
     "photos/screen3.jpg",
     "photos/wall4.jpg",
-    "photos/wall5.jpg",
-    "photos/wall6.jpg",
     "photos/wall8.jpg",
+    "photos/wall5.jpg",
+    "photos/wall2.jpg",
+    "photos/wall6.jpg",
   ],
 
   // 입구 포토존 왼쪽 액자
