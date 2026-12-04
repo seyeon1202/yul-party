@@ -7,14 +7,14 @@
 window.YUL_PHOTOS = {
   // 전광판 사진 (최대 20장, 적은 순서대로 10초씩 나와요)
   screen: [
-    "photos/screen2.jpg",
+    "photos/screen7.jpg",
     "photos/screen4.jpg",
     "photos/screen6.jpg",
   ],
 
   // 전광판에서 화면에 꽉 차게(살짝 확대해서) 보여줄 사진
   screenFill: [
-    "photos/screen2.jpg",
+    "photos/screen7.jpg",
     "photos/screen4.jpg",
   ],
 
