@@ -1034,9 +1034,9 @@ async function makeRoom(){
   const emit=()=>{if(cb)cb({peers:[...peers].map(([peer,v])=>({peer,isMe:false,presence:v.s}))})};
   const clean=v=>{if(!v||typeof v!=="object"||Array.isArray(v))return null;const o={};for(const k of ["x","y","z","st","r","c","sh","n","m","mi","mt","b","ls"]){const x=v[k];if(typeof x==="number"&&isFinite(x))o[k]=x;else if(typeof x==="string")o[k]=x.slice(0,k==="m"?80:24)}return o};
   act.onMessage=(data,meta)=>{const id=meta&&meta.peerId;const s=clean(data);if(!id||!s)return;peers.set(id,{s,t:Date.now()});emit()};
-  R.onPeerJoin=id=>{if(mine)act.send(mine,{target:id})};
-  R.onPeerLeave=id=>{peers.delete(id);emit()};
-  setInterval(()=>{const now=Date.now();let ch=false;peers.forEach((v,k)=>{if(now-v.t>12000){peers.delete(k);ch=true}});if(ch)emit();if(mine&&now-lastSend>2000){lastSend=now;act.send(mine)}},1000);
+  R.onPeerJoin=id=>{if(mine)try{act.send(mine,{target:id})}catch(e){}};
+  R.onPeerLeave=id=>{const v=peers.get(id);if(v)v.gone=Date.now()};
+  setInterval(()=>{const now=Date.now();let ch=false;peers.forEach((v,k)=>{if(now-v.t>15000||(v.gone&&now-v.gone>6000&&now-v.t>6000)){peers.delete(k);ch=true}});if(ch)emit();if(mine&&now-lastSend>2000){lastSend=now;act.send(mine)}},1000);
   addEventListener("pagehide",()=>{try{R.leave()}catch(e){}});
   return{presence(p){mine=p;const j=JSON.stringify(p),now=Date.now();if(j!==mineJ&&now-lastSend>120){mineJ=j;lastSend=now;act.send(p)}},onPeers(f){cb=f;emit()}}}
 makeRoom().then(r=>{room=r;
