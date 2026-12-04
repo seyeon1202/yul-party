@@ -940,7 +940,7 @@ function drawScreen(st){const g=scrC.getContext("2d"),w=2000,h=scrC.height,list=
     else if(st.party){const pulse=.5+.5*Math.sin(tt*3);
       try{g.letterSpacing="12px"}catch(e){}g.shadowBlur=10;g.fillStyle="rgba(246,230,184,.9)";g.font="500 44px 'IBM Plex Mono', monospace";g.fillText("TODAY IS YURI DAY · 2026.12.05",w/2,190,w-120);
       try{g.letterSpacing="4px"}catch(e){}g.shadowColor=`rgba(255,200,120,${.5+.4*pulse})`;g.shadowBlur=20+30*pulse;g.fillStyle="#f6e6b8";g.font="600 176px 'Cormorant Garamond', 'Gowun Batang', serif";g.fillText("HAPPY BIRTHDAY YURI",w/2,400,w-100);
-      try{g.letterSpacing="0px"}catch(e){}g.shadowColor="rgba(255,120,190,.85)";g.shadowBlur=26;g.fillStyle="#ff9fd0";g.font="700 84px 'Gowun Batang', serif";g.fillText("효리수 비주얼센터 권유리 생일 축하해",w/2,545,w-160);
+      try{g.letterSpacing="0px"}catch(e){}g.shadowColor="rgba(255,120,190,.85)";g.shadowBlur=26;g.fillStyle="#ff9fd0";g.font="700 84px 'Gowun Batang', serif";g.fillText("효리수 비센 유리야 생일축하해",w/2,545,w-160);
       const hs=1+.12*pulse;[[w/2-760,470],[w/2+760,470]].forEach(([x,y])=>{g.save();g.translate(x,y);g.scale(hs,hs);g.fillStyle="#ff5fa2";g.font="110px 'IBM Plex Sans KR', sans-serif";g.fillText("♥",0,40);g.restore()});
       g.shadowBlur=0;g.fillStyle="rgba(255,255,255,.08)";g.fillRect(260,640,w-520,110);
       const m=SCR_MSGS.length?SCR_MSGS[Math.floor(tt/4)%SCR_MSGS.length]:null;g.font="600 52px 'IBM Plex Sans KR', sans-serif";
