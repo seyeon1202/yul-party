@@ -888,6 +888,10 @@ const SCR_W=RHW*2-2.6,SCR_H=15.2,SCR_Y=STH+.6+SCR_H/2;
 const SCREEN_MAX=20,screenAssets=[],screenImgs={};let slide=-1,slideT=0;
 const scrStars=Array.from({length:180},()=>[Math.random()*2000,Math.random()*scrC.height,Math.random()*2+.6,Math.random()]);
 function screenList(){return screenAssets.filter(a=>a&&screenImgs[a])}
+/* 생일 당일: 전광판 사진 + 광장 액자 사진을 번갈아 보여줘요 */
+function partyList(){const all=[...screenAssets,...(typeof WALL_FRAMES!=="undefined"?WALL_FRAMES.map(f=>f.src):[])].filter((a,i,arr)=>a&&arr.indexOf(a)===i);all.forEach(loadScreenImg);return all.filter(a=>screenImgs[a])}
+const SCR_MSGS=[];
+const CONF=Array.from({length:140},()=>({x:Math.random(),p:Math.random(),v:.35+Math.random()*.6,s:8+Math.random()*14,r:Math.random()*6,c:["#ff8fc4","#ffd45e","#b9a6ff","#7fe3ff","#ffffff","#ff5fa2"][Math.random()*6|0]}));
 function loadScreenImg(a){if(!a||a in screenImgs)return;screenImgs[a]=null;loadImg(""+a).then(im=>{screenImgs[a]=im}).catch(()=>{delete screenImgs[a]})}
 const WALL_FRAMES=[];
 {const FW=2.6,FH=3.25,FY=3.1,frameM=mat("#1c1a3a",{roughness:.5,metalness:.4}),emptyM=new THREE.MeshBasicMaterial({color:"#2a2760"});
@@ -914,7 +918,7 @@ const SCREEN_FILL=new Set((Array.isArray((window.YUL_PHOTOS||{}).screenFill)?win
       const c=document.createElement("canvas"),k=Math.min(1,1024/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
       const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;f.pic.material=new THREE.MeshBasicMaterial({map:t,toneMapped:false});f.fit(w,h)}).catch(()=>{})})}
 (BAKED.screen||[]).forEach((a,i)=>{if(typeof a==="string"&&/^[0-9a-f]{32}$/.test(a)&&i<SCREEN_MAX){screenAssets[i]=a;loadScreenImg(a)}});
-function drawScreen(st){const g=scrC.getContext("2d"),w=2000,h=scrC.height,list=screenList();if(slide>=list.length)slide=-1;
+function drawScreen(st){const g=scrC.getContext("2d"),w=2000,h=scrC.height,list=st.party?partyList():screenList();if(slide>=list.length)slide=-1;
   g.save();g.textAlign="center";try{g.letterSpacing="0px"}catch(e){}
   if(slide>=0&&screenImgs[list[slide]]){const im=screenImgs[list[slide]],ar=im.naturalWidth/im.naturalHeight,fr=w/h;let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0;const full=SCREEN_FILL.has(list[slide]);if(ar>fr){sw=sh*fr;sx=(im.naturalWidth-sw)/2}else{sh=sw/fr;sy=(im.naturalHeight-sh)*(full?.15:.5)}
     if(full){g.drawImage(im,sx,sy,sw,sh,0,0,w,h)}else{
@@ -924,13 +928,22 @@ function drawScreen(st){const g=scrC.getContext("2d"),w=2000,h=scrC.height,list=
     g.textAlign="right";g.shadowBlur=0;g.fillStyle="rgba(246,230,184,.9)";g.font="500 40px 'IBM Plex Mono', monospace";g.fillText(st.party?"12.05":(st.d>0?`D-${st.d} `:"")+st.hms,w-60,h-76)}
   else{const bg=g.createRadialGradient(w/2,h*.55,40,w/2,h*.55,w*.7);bg.addColorStop(0,"#2a1f6e");bg.addColorStop(1,"#05061a");g.fillStyle=bg;g.fillRect(0,0,w,h);
     const tt=performance.now()/1000;scrStars.forEach(([x,y,r,ph])=>{g.fillStyle=`rgba(255,${200+ph*55|0},${220+ph*35|0},${.35+.4*Math.sin(tt*2+ph*9)})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+    if(st.party){CONF.forEach(c=>{const y=((tt*c.v*.25+c.p)%1)*(h+80)-40,x=c.x*w+Math.sin(tt*1.5+c.p*9)*30;g.save();g.translate(x,y);g.rotate(tt*c.v*3+c.r);g.fillStyle=c.c;g.globalAlpha=.85;g.fillRect(-c.s/2,-c.s/4,c.s,c.s/2);g.restore()})}
     g.translate(0,(h-900)/2);g.shadowColor="rgba(255,226,160,.6)";g.shadowBlur=24;
-    if(st.party){g.fillStyle="#f6e6b8";g.font="600 168px 'Cormorant Garamond', 'Gowun Batang', serif";g.fillText("HAPPY BIRTHDAY YUL",w/2,430,w-100);g.fillStyle="#ff8fc4";g.font="400 120px 'IBM Plex Sans KR', sans-serif";g.fillText("♥ 12.05 ♥",w/2,600)}
+    if(st.party){const pulse=.5+.5*Math.sin(tt*3);
+      try{g.letterSpacing="12px"}catch(e){}g.shadowBlur=10;g.fillStyle="rgba(246,230,184,.9)";g.font="500 44px 'IBM Plex Mono', monospace";g.fillText("TODAY IS YURI DAY · 2026.12.05",w/2,190,w-120);
+      try{g.letterSpacing="4px"}catch(e){}g.shadowColor=`rgba(255,200,120,${.5+.4*pulse})`;g.shadowBlur=20+30*pulse;g.fillStyle="#f6e6b8";g.font="600 176px 'Cormorant Garamond', 'Gowun Batang', serif";g.fillText("HAPPY BIRTHDAY YURI",w/2,400,w-100);
+      try{g.letterSpacing="0px"}catch(e){}g.shadowColor="rgba(255,120,190,.85)";g.shadowBlur=26;g.fillStyle="#ff9fd0";g.font="700 84px 'Gowun Batang', serif";g.fillText("효리수 비주얼센터 권유리 생일 축하해",w/2,545,w-160);
+      const hs=1+.12*pulse;[[w/2-760,470],[w/2+760,470]].forEach(([x,y])=>{g.save();g.translate(x,y);g.scale(hs,hs);g.fillStyle="#ff5fa2";g.font="110px 'IBM Plex Sans KR', sans-serif";g.fillText("♥",0,40);g.restore()});
+      g.shadowBlur=0;g.fillStyle="rgba(255,255,255,.08)";g.fillRect(260,640,w-520,110);
+      const m=SCR_MSGS.length?SCR_MSGS[Math.floor(tt/4)%SCR_MSGS.length]:null;g.font="600 52px 'IBM Plex Sans KR', sans-serif";
+      if(m){g.fillStyle="#ffd45e";g.fillText(`💬 ${m[0]} : ${m[1]}`.slice(0,46),w/2,712,w-600)}else{g.fillStyle="rgba(255,241,247,.85)";g.fillText("채팅으로 유리에게 축하 메시지를 남겨주세요 🥟",w/2,712,w-600)}}
     else{try{g.letterSpacing="14px"}catch(e){}g.fillStyle="rgba(246,230,184,.88)";g.font="500 50px 'IBM Plex Mono', monospace";g.fillText("YURI BIRTHDAY · 12.05 12시까지",w/2,250,w-120);
       try{g.letterSpacing="8px"}catch(e){}g.fillStyle="#f6e6b8";g.font="500 250px 'IBM Plex Mono', monospace";g.fillText((st.d>0?`D-${st.d} `:"")+st.hms,w/2,540,w-100);
       try{g.letterSpacing="4px"}catch(e){}g.shadowColor="rgba(255,143,196,.7)";g.fillStyle="#ff8fc4";g.font="600 64px 'Cormorant Garamond', 'Gowun Batang', serif";g.fillText("HAPPY BIRTHDAY YUL ♥",w/2,680)}}
   g.restore();g.fillStyle="rgba(0,0,0,.09)";for(let y=0;y<h;y+=4)g.fillRect(0,y,w,1);
   scrTex.needsUpdate=true}
+setInterval(()=>{if(slide<0&&bdayState().party)drawScreen(bdayState())},120);
 function drawCountdown(){const st=bdayState();drawScreen(st);$("dday").textContent=st.party?"유리야 생일 축하해! ♥":(st.d>0?`D-${st.d} · `:"12시까지 ")+st.hms}
 $("screenFiles").addEventListener("change",async()=>{const files=[...$("screenFiles").files].slice(0,SCREEN_MAX);if(!files.length||!assets||!db)return;let done=0;
   for(let i=0;i<files.length;i++){toast(`전광판 사진 올리는 중 ${done}/${files.length}`,60000);
@@ -961,7 +974,7 @@ const ANNOUNCE=[
   {at:10,ms:9000,msg:"⏰ 유리 생일이 10초 남았습니다\n모두 전광판 앞으로 모여주세요!"}];
 let wasBefore=!bdayState().party,nextAmbient=0;
 drawCountdown();
-setInterval(()=>{const L=bdayState().party?0:screenList().length;if(L){slideT++;if(slideT>=(slide<0?20:10)){slideT=0;slide=slide+1>=L?-1:slide+1}}else slide=-1;drawCountdown();const st=bdayState();
+setInterval(()=>{const P=bdayState().party,L=P?partyList().length:screenList().length;if(L){slideT++;if(slideT>=(slide<0?(P?15:20):(P?8:10))){slideT=0;slide=slide+1>=L?-1:slide+1}}else slide=-1;drawCountdown();const st=bdayState();
   if(!st.party){const left=Math.ceil((bdayTarget()-nowT())/1000);for(const a of ANNOUNCE)if(!a.done&&left<=a.at&&left>a.at-4){a.done=true;toast(a.msg,a.ms)}}
   if(st.party&&wasBefore){wasBefore=false;grandShow();toast("🎉 효리수 비주얼센터 유리야 생일축하해! 🎉",3000)}
   if(st.party&&clock.elapsedTime>nextAmbient){nextAmbient=clock.elapsedTime+(nextAmbient?4+Math.random()*4:32);fireShow(4,1800)}},1000);
@@ -1024,7 +1037,7 @@ function bubbleTex(text){const c=document.createElement("canvas");c.width=512;c.
 function bubble(av,text){const u=av.userData;if(u.bub){u.bub.material.map.dispose();u.bub.material.dispose();av.remove(u.bub)}
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:bubbleTex(text),depthTest:false,toneMapped:false}));sp.scale.set(3.4,1.06,1);sp.position.y=2.55;av.add(sp);u.bub=sp;
   clearTimeout(u.bubT);u.bubT=setTimeout(()=>{if(u.bub===sp){sp.material.map.dispose();sp.material.dispose();av.remove(sp);u.bub=null}},7000)}
-function logLine(name,text){const p=document.createElement("p");const b=document.createElement("b");b.textContent=name;p.appendChild(b);p.appendChild(document.createTextNode(text));
+function logLine(name,text){if(name&&text){SCR_MSGS.push([String(name).slice(0,12),String(text).slice(0,40)]);if(SCR_MSGS.length>30)SCR_MSGS.shift()}const p=document.createElement("p");const b=document.createElement("b");b.textContent=name;p.appendChild(b);p.appendChild(document.createTextNode(text));
   const log=$("chatLog");log.appendChild(p);while(log.children.length>60)log.removeChild(log.children[1]);log.scrollTop=log.scrollHeight;
   if($("chat").hidden)$("chatBtn").textContent="채팅 •"}
 $("chatBtn").addEventListener("click",()=>{const c=$("chat");c.hidden=!c.hidden;$("chatBtn").setAttribute("aria-expanded",String(!c.hidden));$("chatBtn").textContent="채팅";if(!c.hidden)$("chatIn").focus()});
