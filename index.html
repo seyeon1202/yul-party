@@ -526,8 +526,8 @@ function meetTitle(){const t=canvasTex(1280,220,(g,w,h)=>{g.textAlign="center";g
     const star=(x,y,r)=>{g.beginPath();for(let i=0;i<8;i++){const rr=i%2?r*.28:r,an=i*Math.PI/4-Math.PI/2;g.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr)}g.closePath();g.fill()};star(44,92,14);star(w-44,92,14);
     try{g.letterSpacing="14px"}catch(e){}g.shadowBlur=0;g.font="500 34px 'IBM Plex Mono', monospace";g.fillStyle="rgba(246,230,184,.7)";g.fillText("MANDU SQUARE",w/2,192)});
   const m=new THREE.Mesh(new THREE.PlaneGeometry(9,1.55),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-Math.PI/2;m.position.set(RHW-.03,3.3,CAKEZ);scene.add(m);letters.push(m)}
-function zoneTitle(){const t=canvasTex(1024,160,(g,w,h)=>{g.textAlign="center";g.font="600 96px 'Cormorant Garamond', 'Gowun Batang', serif";try{g.letterSpacing="20px"}catch(e){}
-    g.shadowColor="rgba(255,226,160,.55)";g.shadowBlur=16;g.fillStyle="#f6e6b8";g.fillText("PHOTO ZONE",w/2,112,w-40)});
+function zoneTitle(){const t=canvasTex(1024,160,(g,w,h)=>{g.textAlign="center";g.font="700 88px 'Gowun Batang', serif";try{g.letterSpacing="6px"}catch(e){}
+    g.shadowColor="rgba(255,170,210,.65)";g.shadowBlur=18;g.fillStyle="#ffe9a8";g.fillText("유리야 생일 축하해 ♥",w/2,112,w-40)});
   ZONE_FRAMES.forEach(f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.82),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;m.position.set(f.s*(HW-.03),5.35,(f.z+f.spotZ)/2);scene.add(m);letters.push(m)})}
 
 /* ---------- 만남의 장소 (케이크 방 오른쪽 벽): 벤치 ---------- */
@@ -700,7 +700,7 @@ $("track").addEventListener("click",e=>{const r=$("track").getBoundingClientRect
 let current=null,isEditor=false,assets=null,db=null,room=null;
 let shotT=0;const shotOff=new THREE.Vector3();
 function shotShow(){const b=$("shotExit");b.classList.remove("fade");clearTimeout(shotT);shotT=setTimeout(()=>b.classList.add("fade"),2600)}
-function enterShot(data){const port=innerWidth<innerHeight;player.position.set(zoneSpotX(data),0,data.spotZ);player.rotation.y=-data.s*Math.PI/2;frontView=true;camYaw=camYawT=-data.s*(Math.PI/2-(port?.5:.36));zoomT=port?1.1:.72;if(port)shotOff.set(data.s*1.25,0,1.5);else shotOff.set(0,0,0);camPitch=camPitchT=0;$("frontBtn").textContent="뒤에서 보기";
+function enterShot(data){const port=innerWidth<innerHeight;player.position.set(zoneSpotX(data),0,data.spotZ);player.rotation.y=-data.s*Math.PI/2;frontView=true;camYaw=camYawT=-data.s*(Math.PI/2-(port?.5:.36));zoomT=port?1.1:.86;if(port)shotOff.set(data.s*1.25,0,1.5);else shotOff.set(0,0,0);camPitch=camPitchT=0;$("frontBtn").textContent="뒤에서 보기";
   $("chat").hidden=true;document.body.classList.add("shot");current=null;shotShow()}
 function exitShot(){if(!document.body.classList.contains("shot"))return;document.body.classList.remove("shot");clearTimeout(shotT);zoomT=1;shotOff.set(0,0,0);if(frontView)toggleFront();current=null}
 function showPrompt(kind,data){const key=kind+(data?data.i:"");if(current===key)return;current=key;
