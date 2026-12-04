@@ -889,7 +889,7 @@ const SCREEN_MAX=20,screenAssets=[],screenImgs={};let slide=-1,slideT=0;
 const scrStars=Array.from({length:180},()=>[Math.random()*2000,Math.random()*scrC.height,Math.random()*2+.6,Math.random()]);
 function screenList(){return screenAssets.filter(a=>a&&screenImgs[a])}
 /* 생일 당일: 전광판 사진 + 광장 액자 사진을 번갈아 보여줘요 */
-function partyList(){const all=[...screenAssets,...(typeof WALL_FRAMES!=="undefined"?WALL_FRAMES.map(f=>f.src):[])].filter((a,i,arr)=>a&&arr.indexOf(a)===i);all.forEach(loadScreenImg);return all.filter(a=>screenImgs[a])}
+function partyList(){return screenList()}
 const SCR_MSGS=[];
 const CONF=Array.from({length:140},()=>({x:Math.random(),p:Math.random(),v:.35+Math.random()*.6,s:8+Math.random()*14,r:Math.random()*6,c:["#ff8fc4","#ffd45e","#b9a6ff","#7fe3ff","#ffffff","#ff5fa2"][Math.random()*6|0]}));
 function loadScreenImg(a){if(!a||a in screenImgs)return;screenImgs[a]=null;loadImg(""+a).then(im=>{screenImgs[a]=im}).catch(()=>{delete screenImgs[a]})}
