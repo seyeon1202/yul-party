@@ -941,7 +941,7 @@ const WALL_FRAMES=[];
 {const FW=2.6,FH=3.25,FY=3.1,frameM=mat("#1c1a3a",{roughness:.5,metalness:.4}),emptyM=new THREE.MeshBasicMaterial({color:"#2a2760"});
   const glowC=document.createElement("canvas");glowC.width=glowC.height=128;{const g=glowC.getContext("2d"),gr=g.createRadialGradient(64,40,0,64,64,64);gr.addColorStop(0,"rgba(255,236,200,.85)");gr.addColorStop(.5,"rgba(255,200,230,.25)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,128,128)}
   const glowT=new THREE.CanvasTexture(glowC);
-  [-1,1].forEach(side=>[-28,-21.5,-15,-8.5].forEach((z,k)=>{if(side<0)z=-23.2+k*5.2;const g=new THREE.Group();g.position.set(side*(RHW-.02),0,z);g.rotation.y=-side*Math.PI/2;scene.add(g);
+  [-1,1].forEach(side=>[-28,-21.5,-15,-8.5].forEach((z,k)=>{if(side<0)z=-23.2+k*5.72;const g=new THREE.Group();g.position.set(side*(RHW-.02),0,z);g.rotation.y=-side*Math.PI/2;scene.add(g);
     const wash=new THREE.Mesh(new THREE.PlaneGeometry(FW+2.6,FH+2.8),new THREE.MeshBasicMaterial({map:glowT,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));wash.position.set(0,FY+.5,.01);g.add(wash);
     const fr=new THREE.Mesh(new THREE.BoxGeometry(FW+.36,FH+.36,.1),frameM);fr.position.set(0,FY,.06);g.add(fr);
     const trim=new THREE.Mesh(new THREE.BoxGeometry(FW+.12,FH+.12,.11),brassM);trim.position.set(0,FY,.065);g.add(trim);
