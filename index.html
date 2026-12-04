@@ -526,9 +526,12 @@ function meetTitle(){const t=canvasTex(1280,220,(g,w,h)=>{g.textAlign="center";g
     const star=(x,y,r)=>{g.beginPath();for(let i=0;i<8;i++){const rr=i%2?r*.28:r,an=i*Math.PI/4-Math.PI/2;g.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr)}g.closePath();g.fill()};star(44,92,14);star(w-44,92,14);
     try{g.letterSpacing="14px"}catch(e){}g.shadowBlur=0;g.font="500 34px 'IBM Plex Mono', monospace";g.fillStyle="rgba(246,230,184,.7)";g.fillText("MANDU SQUARE",w/2,192)});
   const m=new THREE.Mesh(new THREE.PlaneGeometry(9,1.55),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-Math.PI/2;m.position.set(RHW-.03,3.3,CAKEZ);scene.add(m);letters.push(m)}
-function zoneTitle(){const t=canvasTex(1024,160,(g,w,h)=>{g.textAlign="center";g.font="700 88px 'Gowun Batang', serif";try{g.letterSpacing="6px"}catch(e){}
-    g.shadowColor="rgba(255,170,210,.65)";g.shadowBlur=18;g.fillStyle="#ffe9a8";g.fillText("유리야 생일 축하해 ♥",w/2,112,w-40)});
-  ZONE_FRAMES.forEach(f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.82),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;m.position.set(f.s*(HW-.03),5.35,(f.z+f.spotZ)/2);scene.add(m);letters.push(m)})}
+function zoneTitle(){const t=canvasTex(1024,160,(g,w,h)=>{g.textAlign="center";g.font="600 96px 'Cormorant Garamond', 'Gowun Batang', serif";try{g.letterSpacing="20px"}catch(e){}
+    g.shadowColor="rgba(255,226,160,.55)";g.shadowBlur=16;g.fillStyle="#f6e6b8";g.fillText("PHOTO ZONE",w/2,112,w-40)});
+  ZONE_FRAMES.forEach(f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.82),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;m.position.set(f.s*(HW-.03),5.35,(f.z+f.spotZ)/2);scene.add(m);letters.push(m)});
+  const bt=canvasTex(640,360,(g,w,h)=>{g.clearRect(0,0,w,h);g.textAlign="center";g.font="700 104px 'Gowun Batang', serif";try{g.letterSpacing="4px"}catch(e){}
+    g.shadowColor="rgba(255,150,200,.85)";g.shadowBlur=22;g.fillStyle="#ffd6ea";g.fillText("유리야",w/2,140,w-30);g.fillText("생일 축하해 ♥",w/2,290,w-30)});
+  ZONE_FRAMES.forEach(f=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.3),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false,toneMapped:false}));m.rotation.y=-f.s*Math.PI/2;m.position.set(f.s*(HW-.035),2.55,f.spotZ-.25);scene.add(m);letters.push(m)})}
 
 /* ---------- 만남의 장소 (케이크 방 오른쪽 벽): 벤치 ---------- */
 const SEATS=[],BENCH_DZ=[],BENCHES=[],BENCH_L=6.2;
