@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://yul-party.vercel.app/photos/og.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Nanum+Pen+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: 별빛 미술관. 지붕 없는 복도 위로 밤하늘과 별, 끝에는 흑진주 달. 화면 전체가 어두운 일자 복도, HUD는 상단 안내판(위치 막대 포함) + 하단 작품 캡션 + 우측 서랍. 한 가지 어두운 세계로 고정. */
 :root{
@@ -750,16 +750,17 @@ function enterShot(data){const port=innerWidth<innerHeight;player.position.set(z
 function enterCakeShot(eat){const port=innerWidth<innerHeight;player.position.set(CAKE_SPOT.x,0,CAKE_SPOT.z);player.rotation.y=Math.PI;frontView=true;camYaw=camYawT=Math.PI;camPitch=camPitchT=0;zoomT=port?1.05:.85;shotOff.set(0,port?0:0,0);$("frontBtn").textContent="뒤에서 보기";
   if(eat){setSlice(player,false);pres.ck=0;pres.ct=Date.now();updEat();eatPuff(player);player.userData.eatHold=true}
   $("chat").hidden=true;document.body.classList.add("shot");current=null;shotShow()}
-function exitShot(){if(!document.body.classList.contains("shot"))return;{const u=player.userData;if(u.eatHold){u.eatHold=false;if(u.eat){player.remove(u.eat.g);u.eat=null}u.puffT=0}}document.body.classList.remove("shot");clearTimeout(shotT);zoomT=1;shotOff.set(0,0,0);if(frontView)toggleFront();current=null}
+function exitShot(){selfieLock=false;if(!document.body.classList.contains("shot"))return;{const u=player.userData;if(u.eatHold){u.eatHold=false;if(u.eat){player.remove(u.eat.g);u.eat=null}u.puffT=0}}document.body.classList.remove("shot");clearTimeout(shotT);zoomT=1;shotOff.set(0,0,0);if(frontView)toggleFront();current=null}
 function showPrompt(kind,data){const key=kind+(data?data.i:"");if(current===key)return;current=key;
   const p=$("prompt"),acts=$("pActs");acts.innerHTML="";
   if(!kind){p.hidden=true;$("hint").hidden=false;return}
-  p.hidden=false;$("hint").hidden=true;p.classList.toggle("mini",kind==="seated");p.classList.remove("minib");clearTimeout(window.__pmT);if(kind==="cakeshot"||kind==="spot")window.__pmT=setTimeout(()=>{if(current===key)p.classList.add("mini","minib")},3000);
+  p.hidden=false;$("hint").hidden=true;p.classList.toggle("mini",kind==="seated");p.classList.remove("minib");clearTimeout(window.__pmT);if(kind==="cakeshot"||kind==="spot"||kind==="selfie")window.__pmT=setTimeout(()=>{if(current===key)p.classList.add("mini","minib")},3000);
   const btn=(label,fn,ghost)=>{const b=document.createElement("button");b.type="button";b.className="btn"+(ghost?" ghost":"");b.textContent=label;b.addEventListener("click",fn);acts.appendChild(b)};
   if(kind==="photo"){$("pMeta").textContent="No."+String(data.n).padStart(3,"0");$("pTitle").textContent=data.cap||(data.asset?"만두들의 사진":"비어 있는 액자");
     $("pDesc").textContent=data.asset?"크게 보기로 원본 화질을 볼 수 있어요.":"사진이 곧 걸릴 자리예요.";
     if(data.asset)btn("크게 보기",()=>openLightbox(data));
     if(isEditor&&assets){btn(data.asset?"사진 바꾸기":"사진 걸기",()=>pickPhoto(data),!!data.asset);btn("설명 쓰기",()=>openCap(data),true)}}
+  if(kind==="selfie"){$("pMeta").textContent="PHOTO ZONE";$("pTitle").textContent="어차피 잘될 만두 셀카";$("pDesc").textContent="벽에 붙은 폰에 내 만두가 비쳐요. 버튼을 누르면 화면의 글씨와 버튼이 사라져요!";btn("인증샷 찍기 📸",()=>enterSelfieShot())}
   if(kind==="cakeshot"){$("pMeta").textContent="PHOTO ZONE";$("pTitle").textContent="유리처럼 케이크 먹고 인증샷";
     $("pDesc").textContent="버튼을 누르면 화면의 글씨와 버튼이 사라져요. 그때 캡처해요!";
     btn("유리처럼 먹기 📸",()=>{if(player.userData.slice)enterCakeShot(true);else toast("무대 위 케이크에서 한 조각 받아 오세요 🍰",3000)});btn("인증샷 찍기 📸",()=>enterCakeShot(false))}
@@ -784,6 +785,7 @@ function nearest(){const p=player.position;
   if(sitting)return["seated"];
   {const f=ZONE_FRAMES.find(f=>Math.hypot(p.x-zoneSpotX(f),p.z-f.spotZ)<1.4);if(f)return["spot",f]}
   if(Math.hypot(p.x-CAKE_SPOT.x,p.z-CAKE_SPOT.z)<1.4)return["cakeshot"];
+  if(Math.hypot(p.x-SELFIE.x,p.z-SELFIE.z)<1.4)return["selfie"];
   {const f=ZONE_FRAMES.find(f=>p.distanceTo(f.spot)<2);if(f)return["zone",f]}
   {let bs=null,bd=.8;SEATS.forEach(se=>{const d=Math.hypot(p.x-se.sx,p.z-se.sz)*(p.z<se.z?1:9);if(d<bd){bd=d;bs=se}});if(bs)return["seat",bs]}
   {const wf=WALL_FRAMES.find(f=>f.src&&Math.hypot(p.x-f.pos.x,p.z-f.pos.z)<2);if(wf)return["wall",wf]}
@@ -814,7 +816,7 @@ function tick(){
   if(!sitting){const gy=groundY(player.position.x,player.position.z);player.position.y+=(gy-player.position.y)*Math.min(1,dt*14)}
   hop(player,moving,t,false);stepFloaters(dt);
   // 시점을 돌리면 만두도 그쪽을 바라보고, 하늘을 보면 고개를 든다
-  if(!moving&&!sitting){const fs=frontView?1:-1,want=Math.atan2(fs*Math.sin(camYaw),fs*Math.cos(camYaw));let df=want-player.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));player.rotation.y+=df*Math.min(1,dt*8)}
+  if(moving)selfieLock=false;if(!moving&&!sitting&&!selfieLock){const fs=frontView?1:-1,want=Math.atan2(fs*Math.sin(camYaw),fs*Math.cos(camYaw));let df=want-player.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));player.rotation.y+=df*Math.min(1,dt*8)}
   {const b=player.userData.bob,tilt=-Math.max(0,camPitch)*.38;b.rotation.x+=(tilt-b.rotation.x)*Math.min(1,dt*8)}
   const P=player.position;
   {// 드래그 시점: 만두 주위를 돌되 벽 밖으로 나가지 않게 거리 조절
@@ -833,7 +835,7 @@ function tick(){
   if(room&&t-lastSent>.1){lastSent=t;try{room.presence(Object.assign({x:+P.x.toFixed(2),y:+P.y.toFixed(2),z:+P.z.toFixed(2),st:sitting?1:0,r:+player.rotation.y.toFixed(2),c:me.tone,sh:me.shape,n:(me.name||"").slice(0,12)},pres))}catch(e){}}
   if(t-lastSlow>.4){lastSlow=t;streamPhotos();const f=frac(P.z)*100;$("fill").style.width=f+"%";$("meDot").style.left=f+"%";$("where").textContent=whereText(P.z)}
   const n=nearest();showPrompt(n?n[0]:null,n?n[1]:null);
-  renderer.render(scene,camera);requestAnimationFrame(tick)}
+  updSelfie();renderer.render(scene,camera);requestAnimationFrame(tick)}
 $("loading").remove();makeLetters();requestAnimationFrame(tick);
 (document.fonts&&document.fonts&&document.fonts.ready||Promise.resolve()).catch(()=>{}).then(()=>{makeLetters();(document.fonts&&document.fonts.load?document.fonts.load("600 92px 'Cormorant Garamond'"):Promise.resolve()).catch(()=>{}).then(()=>{makeGateSign();makeLetters();drawCountdown()});
   photoSlots.forEach(sl=>{sl.plaque.material.map.dispose();sl.plaque.material.map=plaqueTex(sl);sl.plaque.material.needsUpdate=true});
@@ -948,6 +950,42 @@ const WALL_FRAMES=[];
     WALL_FRAMES.push({fit,id:"w"+(side<0?"l":"r")+k,i:"w"+(side<0?"l":"r")+k,pic,side,z,pos:new THREE.Vector3(side*(RHW-1.6),0,z),src:null})}))}
 const SCREEN_FILL=new Set((Array.isArray((window.YUL_PHOTOS||{}).screenFill)?window.YUL_PHOTOS.screenFill:[]).filter(x=>typeof x==="string"));
 const CAKE_SPOT={x:-(DOORW/2+RHW)/2,z:RZ0-2.3};
+/* ---------- 셀카 포토존: 벽에 붙은 폰 화면에 내 만두가 비쳐요 ---------- */
+const SELFIE={x:10.6,z:RZ0-2.1},selfie={rt:null,cam:null};
+{const WZ=RZ0-.15,tapeC="rgba(104,196,52,.92)";
+  const tapeTex=(txt)=>canvasTex(1024,200,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle=tapeC;g.beginPath();g.moveTo(10,30);for(let x=10;x<=w-10;x+=24)g.lineTo(x,22+Math.random()*12);g.lineTo(w-6,h-30);for(let x=w-10;x>=10;x-=24)g.lineTo(x,h-24-Math.random()*12);g.closePath();g.fill();
+    g.fillStyle="rgba(255,255,255,.12)";g.fillRect(0,60,w,18);if(txt){g.fillStyle="#141414";g.textAlign="center";g.textBaseline="middle";g.font="110px 'Nanum Pen Script', 'Gowun Batang', cursive";g.fillText(txt,w/2,h/2+6,w-60)}});
+  const addTape=(x,y,w,h,rot,txt,z)=>{const t=tapeTex(txt),m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}));m.position.set(x,y,WZ-(z||.09));m.rotation.set(0,Math.PI,rot);scene.add(m);return {m,t,txt,w,h}};
+  // 폰
+  const PW=1.45,PH=2.75,PY=2.85,px=SELFIE.x;
+  const body=new THREE.Mesh(new THREE.BoxGeometry(PW,PH,.09),new THREE.MeshStandardMaterial({color:"#f3ece2",roughness:.35,metalness:.3}));body.position.set(px,PY,WZ-.05);scene.add(body);
+  const rim=new THREE.Mesh(new THREE.BoxGeometry(PW+.04,PH+.04,.07),new THREE.MeshStandardMaterial({color:"#e6c9a0",roughness:.3,metalness:.7}));rim.position.set(px,PY,WZ-.04);scene.add(rim);
+  const SW=PW-.16,SH=PH-.62;selfie.rt=new THREE.WebGLRenderTarget(360,Math.round(360*SH/SW));selfie.rt.texture.encoding=THREE.sRGBEncoding;
+  
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),new THREE.MeshBasicMaterial({map:selfie.rt.texture,toneMapped:false}));scr.position.set(px,PY-.02,WZ-.096);scr.rotation.y=Math.PI;scene.add(scr);
+  const ui=canvasTex(360,Math.round(360*SH/SW),(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle="rgba(0,0,0,.55)";g.fillRect(0,0,w,34);g.fillRect(0,h-78,w,78);g.fillStyle="#fff";g.font="600 15px 'IBM Plex Sans KR', sans-serif";g.textAlign="center";g.fillText("HDR",w/2,23);
+    g.font="13px 'IBM Plex Sans KR', sans-serif";g.fillStyle="rgba(255,255,255,.8)";g.fillText("비디오      사진      정방형",w/2,h-60);g.fillStyle="#ffd45e";g.fillText("사진",w/2+1,h-60);
+    g.strokeStyle="#fff";g.lineWidth=4;g.beginPath();g.arc(w/2,h-26,17,0,7);g.stroke();g.fillStyle="#fff";g.beginPath();g.arc(w/2,h-26,12,0,7);g.fill()});
+  const uim=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),new THREE.MeshBasicMaterial({map:ui,transparent:true,depthWrite:false,toneMapped:false}));uim.position.set(px,PY-.02,WZ-.1);uim.rotation.y=Math.PI;scene.add(uim);
+  const lens=new THREE.Mesh(new THREE.CircleGeometry(.045,16),new THREE.MeshBasicMaterial({color:"#1a1a1a"}));lens.position.set(px-.18,PY+PH/2-.17,WZ-.097);lens.rotation.y=Math.PI;scene.add(lens);
+  const spk=new THREE.Mesh(new THREE.PlaneGeometry(.32,.035),new THREE.MeshBasicMaterial({color:"#2a2a2a"}));spk.position.set(px+.05,PY+PH/2-.17,WZ-.097);spk.rotation.y=Math.PI;scene.add(spk);
+  selfie.cam=new THREE.PerspectiveCamera(52,SW/SH,.1,60);selfie.cam.position.set(px,1.55,WZ-.3);selfie.cam.lookAt(SELFIE.x,.32,SELFIE.z);
+  const tapes=[addTape(px+.05,PY+PH/2+.12,3.1,.62,.03,"↓어차피 잘될 사람↓",.12),addTape(px-.1,PY-PH/2+.05,2.4,.42,-.05,"",.12)];
+  if(document.fonts&&document.fonts.load)document.fonts.load("110px 'Nanum Pen Script'").then(()=>{const a=tapes[0];const t=tapeTex(a.txt);a.m.material.map.dispose();a.m.material.map=t;a.m.material.needsUpdate=true}).catch(()=>{});
+  // 옆 사진 (테이프로 붙인 느낌)
+  const src=(window.YUL_PHOTOS||{}).selfieWall;
+  if(typeof src==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp)$/i.test(src)){const qx=5.9,QH=3.3,QW=QH*.75,QY=2.75;
+    const pic=new THREE.Mesh(new THREE.PlaneGeometry(QW,QH),new THREE.MeshBasicMaterial({color:"#2a2760"}));pic.position.set(qx,QY,WZ-.03);pic.rotation.set(0,Math.PI,.015);scene.add(pic);
+    const bd=new THREE.Mesh(new THREE.PlaneGeometry(QW+.16,QH+.16),new THREE.MeshBasicMaterial({color:"#fbf6ee"}));bd.position.set(qx,QY,WZ-.02);bd.rotation.set(0,Math.PI,.015);scene.add(bd);
+    addTape(qx-QW/2+.15,QY+QH/2,.9,.3,.6,"",.05);addTape(qx+QW/2-.15,QY+QH/2,.9,.3,-.6,"",.05);
+    loadImg(src).then(im=>{const c=document.createElement("canvas"),iw=im.naturalWidth,ih=im.naturalHeight,fr0=QW/QH;let sw=iw,sh=ih,sx=0,sy=0;if(iw/ih>fr0){sw=ih*fr0;sx=(iw-sw)/2}else{sh=iw/fr0;sy=(ih-sh)/2}
+      c.width=720;c.height=960;c.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,720,960);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;pic.material=new THREE.MeshBasicMaterial({map:t,toneMapped:false})}).catch(()=>{})}
+  // 바닥 표시
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.62,.7,48),new THREE.MeshBasicMaterial({color:"#7fdc4a",transparent:true,opacity:.85,toneMapped:false}));ring.rotation.x=-Math.PI/2;ring.position.set(SELFIE.x,.03,SELFIE.z);scene.add(ring)}
+function updSelfie(){if(!selfie.rt)return;const P=player.position;if(Math.hypot(P.x-SELFIE.x,P.z-SELFIE.z)>16)return;selfie.fr=(selfie.fr||0)+1;if(selfie.fr%2)return;
+  const prev=renderer.getRenderTarget(),tm=renderer.toneMapping;renderer.setRenderTarget(selfie.rt);renderer.render(scene,selfie.cam);renderer.setRenderTarget(prev)}
+var selfieLock=false;function enterSelfieShot(){selfieLock=true;const port=innerWidth<innerHeight;player.position.set(SELFIE.x,0,SELFIE.z);player.rotation.y=0;frontView=true;camYaw=camYawT=Math.PI-(port?.18:.42);camPitch=camPitchT=0;zoomT=port?1.15:.9;shotOff.set(port?-1.6:-2.2,0,1.2);$("frontBtn").textContent="뒤에서 보기";
+  $("chat").hidden=true;document.body.classList.add("shot");current=null;shotShow()}
 {const src=(window.YUL_PHOTOS||{}).frontWall;if(typeof src==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp)$/i.test(src)){
   const g=new THREE.Group();g.position.set(RHW-.02,0,-2);g.rotation.y=-Math.PI/2;scene.add(g);const Y=3.1,MW=2.9,MH=3.4;
   const fr=new THREE.Mesh(new THREE.BoxGeometry(1,1,.08),mat("#1c1a3a",{roughness:.5,metalness:.4})),tr=new THREE.Mesh(new THREE.BoxGeometry(1,1,.09),brassM),pic=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:"#2a2760"}));

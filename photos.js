@@ -30,6 +30,9 @@ window.YUL_PHOTOS = {
   // 광장 오른쪽 벽, 입구 쪽 끝 (칼라 꽃 사진 옆) 액자 1장
   frontWall: "photos/front1.jpg",
 
+  // 입구 쪽 벽 오른편 "셀카 포토존" 옆에 붙는 사진
+  selfieWall: "photos/selfie1.jpg",
+
   // 광장 벽 액자 8개 (왼쪽 벽 4개 → 오른쪽 벽 4개 순서, 무대 쪽부터)
   // 비워 두면 전광판 사진으로 채워져요
   wall: [
