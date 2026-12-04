@@ -159,7 +159,9 @@ textarea{min-height:90px;resize:vertical}
 .chat .btn{padding:8px 14px}
 @media (max-width:560px){.chat{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 160px)}
 @media (max-width:560px){
-  .chat{width:min(250px,calc(100% - 76px));right:calc(max(8px,env(safe-area-inset-right,0px)) + 56px);bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
+  .chat{width:min(240px,calc(100% - 24px));right:max(8px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 158px);bottom:auto}
+  .chat .log{max-height:min(120px,18vh)!important}
+  body:has(#chat:not([hidden])) .zoompad{top:auto;transform:none;bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
   .chat .log{max-height:min(150px,24vh);padding:8px 10px;gap:4px;font-size:12px}
   .chat .log .sys{font-size:11px}
   .chat form{padding:6px;gap:5px}
