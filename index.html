@@ -896,6 +896,7 @@ const WALL_FRAMES=[];
     const wp=new THREE.Vector3();pic.getWorldPosition(wp);
     const fit=(w,h)=>{pic.scale.set(w/FW,h/FH,1);fr.scale.set((w+.36)/(FW+.36),(h+.36)/(FH+.36),1);trim.scale.set((w+.12)/(FW+.12),(h+.12)/(FH+.12),1);lamp.position.y=arm.position.y=FY+h/2+.42;lamp.scale.y=w/FW;wash.scale.set((w+2.6)/(FW+2.6),(h+2.8)/(FH+2.8),1)};
     WALL_FRAMES.push({fit,id:"w"+(side<0?"l":"r")+k,i:"w"+(side<0?"l":"r")+k,pic,side,z,pos:new THREE.Vector3(side*(RHW-1.6),0,z),src:null})}))}
+const SCREEN_FILL=new Set((Array.isArray((window.YUL_PHOTOS||{}).screenFill)?window.YUL_PHOTOS.screenFill:[]).filter(x=>typeof x==="string"));
 {const P=window.YUL_PHOTOS||{},ok=u=>typeof u==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp|gif)$/i.test(u)&&!/^\/\//.test(u);
   (Array.isArray(P.screen)?P.screen:[]).filter(ok).slice(0,SCREEN_MAX).forEach((u,i)=>{screenAssets[i]=u;loadScreenImg(u)});
   ZONE_FRAMES.forEach(f=>{if(ok(P[f.id]))setZoneAsset(f.id,P[f.id])});
@@ -908,9 +909,10 @@ const WALL_FRAMES=[];
 (BAKED.screen||[]).forEach((a,i)=>{if(typeof a==="string"&&/^[0-9a-f]{32}$/.test(a)&&i<SCREEN_MAX){screenAssets[i]=a;loadScreenImg(a)}});
 function drawScreen(st){const g=scrC.getContext("2d"),w=2000,h=scrC.height,list=screenList();if(slide>=list.length)slide=-1;
   g.save();g.textAlign="center";try{g.letterSpacing="0px"}catch(e){}
-  if(slide>=0&&screenImgs[list[slide]]){const im=screenImgs[list[slide]],ar=im.naturalWidth/im.naturalHeight,fr=w/h;let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0;if(ar>fr){sw=sh*fr;sx=(im.naturalWidth-sw)/2}else{sh=sw/fr;sy=(im.naturalHeight-sh)/2}
+  if(slide>=0&&screenImgs[list[slide]]){const im=screenImgs[list[slide]],ar=im.naturalWidth/im.naturalHeight,fr=w/h;let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0;const full=SCREEN_FILL.has(list[slide]);if(ar>fr){sw=sh*fr;sx=(im.naturalWidth-sw)/2}else{sh=sw/fr;sy=(im.naturalHeight-sh)*(full?.15:.5)}
+    if(full){g.drawImage(im,sx,sy,sw,sh,0,0,w,h)}else{
     try{g.filter="blur(28px) brightness(.55)"}catch(e){}g.drawImage(im,sx,sy,sw,sh,-40,-40,w+80,h+80);try{g.filter="none"}catch(e){}
-    {const k=Math.min(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*k,dh=im.naturalHeight*k;g.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh)}const gr=g.createLinearGradient(0,h*.62,0,h);gr.addColorStop(0,"rgba(5,6,26,0)");gr.addColorStop(1,"rgba(5,6,26,.85)");g.fillStyle=gr;g.fillRect(0,0,w,h);
+    {const k=Math.min(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*k,dh=im.naturalHeight*k;g.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh)}}const gr=g.createLinearGradient(0,h*.62,0,h);gr.addColorStop(0,"rgba(5,6,26,0)");gr.addColorStop(1,"rgba(5,6,26,.85)");g.fillStyle=gr;g.fillRect(0,0,w,h);
     g.textAlign="left";g.shadowColor="rgba(255,143,196,.7)";g.shadowBlur=18;g.fillStyle="#fff1f7";g.font="600 76px 'Cormorant Garamond', 'Gowun Batang', serif";g.fillText("HAPPY BIRTHDAY YUL ♥",60,h-70);
     g.textAlign="right";g.shadowBlur=0;g.fillStyle="rgba(246,230,184,.9)";g.font="500 40px 'IBM Plex Mono', monospace";g.fillText(st.party?"12.05":(st.d>0?`D-${st.d} `:"")+st.hms,w-60,h-76)}
   else{const bg=g.createRadialGradient(w/2,h*.55,40,w/2,h*.55,w*.7);bg.addColorStop(0,"#2a1f6e");bg.addColorStop(1,"#05061a");g.fillStyle=bg;g.fillRect(0,0,w,h);
