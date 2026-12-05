@@ -336,8 +336,8 @@ const inkOf=k=>{if(k==="burnt")return"#f4eee2";if(HEX.test(k||"")){const c=new T
 const toneName=k=>DOUGH_NAME[k]||(HEX.test(k||"")?"내 컬러 "+k.toUpperCase():"만두반죽색");
 
 (()=>{const now=new Date(Date.now()+9*3600e3),y=now.getUTCFullYear(),today=Date.UTC(y,now.getUTCMonth(),now.getUTCDate());
-  let bd=Date.UTC(y,11,5);if(today>bd)bd=Date.UTC(y+1,11,5);const n=Math.round((bd-today)/864e5);
-  $("dday").textContent=n===0?"유리야 생일 축하해! ♥":`D-${n} · 12.05`;})();
+  let bd=Date.UTC(y,11,5);if(today>bd+864e5)bd=Date.UTC(y+1,11,5);const n=Math.round((bd-today)/864e5);
+  $("dday").textContent=n<=0?"유리야 생일 축하해! ♥":`D-${n} · 12.05`;})();
 let toastT;function toast(s,ms){const t=$("toast");t.textContent=s;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,ms||3200)}
 
 function tonePicker(el,name,sel,dough){el.innerHTML="";TONES.forEach(t=>{const c=dough?DOUGH[t.k]:t.c,lab=dough?DOUGH_NAME[t.k]:t.k;
@@ -944,7 +944,8 @@ photoSlots.forEach(sl=>{const b=BAKED[sl.n];if(b&&/^[0-9a-f]{32}$/.test(b[0])){s
 
 /* ---------- 생일 카운트다운 (케이크 위) ---------- */
 let TOFF=0;const nowT=()=>Date.now()+TOFF;
-function bdayTarget(){const now=nowT(),k=new Date(now+9*3600e3),y=k.getUTCFullYear();let t=Date.UTC(y,11,5)-9*3600e3;if(now>=t+864e5)t=Date.UTC(y+1,11,5)-9*3600e3;return t}
+const PARTY_MS=2*864e5; /* 12/5 0시 ~ 12/6 23:59:59 (KST) 축하 모드 */
+function bdayTarget(){const now=nowT(),k=new Date(now+9*3600e3),y=k.getUTCFullYear();let t=Date.UTC(y,11,5)-9*3600e3;if(now>=t+PARTY_MS)t=Date.UTC(y+1,11,5)-9*3600e3;return t}
 function bdayState(){const now=nowT(),t=bdayTarget();if(now>=t)return{party:true};let s=Math.floor((t-now)/1000);const d=Math.floor(s/86400);s%=86400;
   const p=n=>String(n).padStart(2,"0");return{party:false,d,hms:`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}}
 /* ---------- 무대 ---------- */
@@ -1160,15 +1161,15 @@ function drawScreen(st){const g=scrC.getContext("2d"),w=2000,h=scrC.height,list=
     const tt=performance.now()/1000;scrStars.forEach(([x,y,r,ph])=>{g.fillStyle=`rgba(255,${200+ph*55|0},${220+ph*35|0},${.35+.4*Math.sin(tt*2+ph*9)})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()});
     if(st.party){CONF.forEach(c=>{const y=((tt*c.v*.25+c.p)%1)*(h+80)-40,x=c.x*w+Math.sin(tt*1.5+c.p*9)*30;g.save();g.translate(x,y);g.rotate(tt*c.v*3+c.r);g.fillStyle=c.c;g.globalAlpha=.85;g.fillRect(-c.s/2,-c.s/4,c.s,c.s/2);g.restore()})}
     g.translate(0,(h-900)/2);g.shadowColor="rgba(255,226,160,.6)";g.shadowBlur=24;
-    if(st.party&&slide===-2){const t0=bdayTarget(),nw=nowT(),el=Math.max(0,nw-t0),lf=Math.max(0,t0+864e5-nw),p2=n=>String(n).padStart(2,"0"),hms=ms=>{const x=Math.floor(ms/1000);return `${p2(Math.floor(x/3600))}:${p2(Math.floor(x/60)%60)}:${p2(x%60)}`};
+    if(st.party&&slide===-2){const t0=bdayTarget(),nw=nowT(),el=Math.max(0,nw-t0),lf=Math.max(0,t0+864e5-nw),lp=Math.max(0,t0+PARTY_MS-nw),p2=n=>String(n).padStart(2,"0"),hms=ms=>{const x=Math.floor(ms/1000);return `${p2(Math.floor(x/3600))}:${p2(Math.floor(x/60)%60)}:${p2(x%60)}`};
       const eh=Math.floor(el/3600e3),em=Math.floor(el/60e3)%60;
       try{g.letterSpacing="12px"}catch(e){}g.shadowBlur=10;g.fillStyle="rgba(246,230,184,.9)";g.font="500 44px 'IBM Plex Mono', monospace";g.fillText("YURI BIRTHDAY CLOCK",w/2,170,w-120);
       try{g.letterSpacing="0px"}catch(e){}g.shadowColor="rgba(255,120,190,.85)";g.shadowBlur=26;g.fillStyle="#ff9fd0";g.font="700 104px 'Gowun Batang', serif";g.fillText(`유리 생일 ${eh}시간 ${em}분째 🎂`,w/2,330,w-160);
       try{g.letterSpacing="8px"}catch(e){}g.shadowColor="rgba(255,226,160,.6)";g.shadowBlur=24;g.fillStyle="#f6e6b8";g.font="500 230px 'IBM Plex Mono', monospace";g.fillText(hms(el),w/2,580,w-100);
       try{g.letterSpacing="2px"}catch(e){}g.shadowBlur=0;g.fillStyle="rgba(255,255,255,.08)";g.fillRect(560,650,w-1120,100);
-      g.fillStyle="rgba(255,241,247,.92)";g.font="600 56px 'IBM Plex Sans KR', sans-serif";g.fillText(`생일 끝까지 ${hms(lf)}`,w/2,718,w-600)}
+      g.fillStyle="rgba(255,241,247,.92)";g.font="600 56px 'IBM Plex Sans KR', sans-serif";g.fillText(lf>0?`생일 끝까지 ${hms(lf)}`:`애프터파티 끝까지 ${hms(lp)}`,w/2,718,w-600)}
     else if(st.party){const pulse=.5+.5*Math.sin(tt*3);
-      try{g.letterSpacing="12px"}catch(e){}g.shadowBlur=10;g.fillStyle="rgba(246,230,184,.9)";g.font="500 44px 'IBM Plex Mono', monospace";g.fillText("TODAY IS YURI DAY · 2026.12.05",w/2,190,w-120);
+      try{g.letterSpacing="12px"}catch(e){}g.shadowBlur=10;g.fillStyle="rgba(246,230,184,.9)";g.font="500 44px 'IBM Plex Mono', monospace";g.fillText(nowT()<bdayTarget()+864e5?"TODAY IS YURI DAY · 2026.12.05":"YURI DAY AFTER PARTY · 2026.12.05",w/2,190,w-120);
       try{g.letterSpacing="4px"}catch(e){}g.shadowColor=`rgba(255,200,120,${.5+.4*pulse})`;g.shadowBlur=20+30*pulse;g.fillStyle="#f6e6b8";g.font="600 176px 'Cormorant Garamond', 'Gowun Batang', serif";g.fillText("HAPPY BIRTHDAY YURI",w/2,400,w-100);
       try{g.letterSpacing="0px"}catch(e){}g.shadowColor="rgba(255,120,190,.85)";g.shadowBlur=26;g.fillStyle="#ff9fd0";g.font="700 84px 'Gowun Batang', serif";g.fillText("효리수 비센 유리야 생일축하해",w/2,545,w-160);
       const tw=Math.min(g.measureText("효리수 비센 유리야 생일축하해").width,w-160),hs=1+.12*pulse;[[w/2-tw/2-70,512],[w/2+tw/2+70,512]].forEach(([x,y])=>{g.save();g.translate(x,y);g.scale(hs,hs);g.fillStyle="#ff5fa2";g.font="84px 'IBM Plex Sans KR', sans-serif";g.fillText("♥",0,30);g.restore()});
