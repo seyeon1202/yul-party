@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 카톡 안 브라우저면 바깥 브라우저(사파리/크롬)로 자동으로 열기 */
+(function(){var u=navigator.userAgent||"";if(/KAKAOTALK/i.test(u)){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href)}
+else if(/ Line\//i.test(u)&&!/openExternalBrowser=1/.test(location.search)){location.href=location.href+(location.search?"&":"?")+"openExternalBrowser=1"}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>율파티</title>
 <meta name="description" content="유리 생일 축하하러 만두들 모여라! 12월 5일 자정 카운트다운 같이 해요 🥟">
