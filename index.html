@@ -1065,7 +1065,7 @@ function mailEnv(){const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({map:
 function mailFly(own){const M=MAILBOX,g=mailEnv(),gl=new THREE.Sprite(new THREE.SpriteMaterial({map:mail.glowT,color:"#ffd0e2",transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));gl.scale.set(1.5,1.5,1);g.add(gl);
   const f={g,t0:performance.now(),s:new THREE.Vector3(M.x,2.25,M.z),ph:Math.random()*6,own,sp:0};g.position.copy(f.s);mail.flies.push(f);mail.flagT=performance.now();mail.bounceT=performance.now();return f}
 function mailStar(p){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:mail.starT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));sp.position.copy(p);sp.scale.set(4.2,4.2,1);scene.add(sp);mail.stars.push({sp,t0:performance.now(),ph:Math.random()*6});
-  if(mail.stars.length>24){const o=mail.stars.shift();scene.remove(o.sp)}try{burst(p.x,p.y,p.z,false,"heart")}catch(e){}}
+  if(mail.stars.length>24){const o=mail.stars.shift();scene.remove(o.sp)}}
 const MAIL_FLY=4.6;
 function stepMail(dt,t){const now=performance.now(),M=MAILBOX;
   mail.icon.position.y=2.75+Math.sin(t*2)*.09;mail.icon.visible=!mail.cine;
