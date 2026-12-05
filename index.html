@@ -791,7 +791,7 @@ function enterShot(data){const port=innerWidth<innerHeight;player.position.set(z
 function enterCakeShot(eat){const port=innerWidth<innerHeight;player.position.set(CAKE_SPOT.x,0,CAKE_SPOT.z);player.rotation.y=Math.PI;frontView=true;camYaw=camYawT=Math.PI;camPitch=camPitchT=0;zoomT=port?1.05:.85;shotOff.set(0,port?0:0,0);$("frontBtn").textContent="뒤에서 보기";
   if(eat){setSlice(player,false);pres.ck=0;pres.ct=Date.now();updEat();eatPuff(player);player.userData.eatHold=true}
   $("chat").hidden=true;document.body.classList.add("shot");current=null;shotShow()}
-function exitShot(){selfieLock=false;clearTimeout(selfieHeartT);if(!document.body.classList.contains("shot"))return;{const u=player.userData;if(u.eatHold){u.eatHold=false;if(u.eat){player.remove(u.eat.g);u.eat=null}u.puffT=0}u.yum=false;u.yumT=0;}document.body.classList.remove("shot");clearTimeout(shotT);zoomT=1;shotOff.set(0,0,0);if(frontView)toggleFront();current=null}
+function exitShot(){selfieLock=false;player.userData.tag.visible=true;clearTimeout(selfieHeartT);if(!document.body.classList.contains("shot"))return;{const u=player.userData;if(u.eatHold){u.eatHold=false;if(u.eat){player.remove(u.eat.g);u.eat=null}u.puffT=0}u.yum=false;u.yumT=0;}document.body.classList.remove("shot");clearTimeout(shotT);zoomT=1;shotOff.set(0,0,0);if(frontView)toggleFront();current=null}
 function showPrompt(kind,data){const key=kind+(data?data.i:"");if(current===key)return;current=key;
   const p=$("prompt"),acts=$("pActs");acts.innerHTML="";
   if(!kind){p.hidden=true;$("hint").hidden=false;return}
@@ -1029,7 +1029,7 @@ const SELFIE={x:10.6,z:RZ0-2.1},selfie={rt:null,cam:null};
   const ring=new THREE.Mesh(new THREE.RingGeometry(.62,.7,48),new THREE.MeshBasicMaterial({color:"#7fdc4a",transparent:true,opacity:.85,toneMapped:false}));ring.rotation.x=-Math.PI/2;ring.position.set(SELFIE.x,.03,SELFIE.z);scene.add(ring)}
 function updSelfie(){if(!selfie.rt)return;const P=player.position;if(Math.hypot(P.x-SELFIE.x,P.z-SELFIE.z)>16)return;selfie.fr=(selfie.fr||0)+1;if(selfie.fr%2)return;
   const prev=renderer.getRenderTarget(),tm=renderer.toneMapping;renderer.setRenderTarget(selfie.rt);renderer.render(scene,selfie.cam);renderer.setRenderTarget(prev)}
-var selfieLock=false,selfieHeartT=0;function enterSelfieShot(){selfieLock=true;clearTimeout(selfieHeartT);const hb=()=>{if(selfieLock)floatEmoji(player,"💗",5,0,0,.6,.55)};selfieHeartT=setTimeout(()=>{hb();selfieHeartT=setTimeout(hb,3500)},700);const port=innerWidth<innerHeight;player.position.set(SELFIE.x,0,SELFIE.z);player.rotation.y=0;frontView=true;camYaw=camYawT=Math.PI-(port?.18:.42);camPitch=camPitchT=0;zoomT=port?1.15:.9;shotOff.set(port?-1.6:-2.2,0,1.2);$("frontBtn").textContent="뒤에서 보기";
+var selfieLock=false,selfieHeartT=0;function enterSelfieShot(){selfieLock=true;player.userData.tag.visible=false;clearTimeout(selfieHeartT);const hb=()=>{if(selfieLock)floatEmoji(player,"💗",5,0,0,.6,.55)};selfieHeartT=setTimeout(()=>{hb();selfieHeartT=setTimeout(hb,3500)},700);const port=innerWidth<innerHeight;player.position.set(SELFIE.x,0,SELFIE.z);player.rotation.y=0;frontView=true;camYaw=camYawT=Math.PI-(port?.18:.42);camPitch=camPitchT=0;zoomT=port?1.15:.9;shotOff.set(port?-1.6:-2.2,0,1.2);$("frontBtn").textContent="뒤에서 보기";
   $("chat").hidden=true;document.body.classList.add("shot");current=null;shotShow()}
 // ── 유리에게 편지 우체통: 저장하지 않고, 별이 되어 하늘로 ──
 var MAILBOX={x:-7.2,z:-28.4},mail={cine:null,flies:[],sparks:[],stars:[],flagT:-9,bounceT:-9};
@@ -1063,7 +1063,7 @@ var MAILBOX={x:-7.2,z:-28.4},mail={cine:null,flies:[],sparks:[],stars:[],flagT:-
 function mailEnv(){const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({map:mail.envT,side:THREE.DoubleSide,toneMapped:false});const e=new THREE.Mesh(new THREE.PlaneGeometry(.44,.3),m);g.add(e);scene.add(g);return g}
 function mailFly(own){const M=MAILBOX,g=mailEnv(),gl=new THREE.Sprite(new THREE.SpriteMaterial({map:mail.glowT,color:"#ffd0e2",transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));gl.scale.set(1.5,1.5,1);g.add(gl);
   const f={g,t0:performance.now(),s:new THREE.Vector3(M.x,2.25,M.z),ph:Math.random()*6,own,sp:0};g.position.copy(f.s);mail.flies.push(f);mail.flagT=performance.now();mail.bounceT=performance.now();return f}
-function mailStar(p){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:mail.starT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));sp.position.copy(p);sp.scale.set(2.6,2.6,1);scene.add(sp);mail.stars.push({sp,t0:performance.now(),ph:Math.random()*6});
+function mailStar(p){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:mail.starT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));sp.position.copy(p);sp.scale.set(4.2,4.2,1);scene.add(sp);mail.stars.push({sp,t0:performance.now(),ph:Math.random()*6});
   if(mail.stars.length>24){const o=mail.stars.shift();scene.remove(o.sp)}try{burst(p.x,p.y,p.z,false,"heart")}catch(e){}}
 const MAIL_FLY=4.6;
 function stepMail(dt,t){const now=performance.now(),M=MAILBOX;
@@ -1076,7 +1076,7 @@ function stepMail(dt,t){const now=performance.now(),M=MAILBOX;
     f.g.rotation.y+=dt*2.6;f.g.rotation.z=Math.sin(u*9)*.25;const sc=1+u*.6;f.g.scale.set(sc,sc,sc);
     f.sp+=dt;if(f.sp>.045){f.sp=0;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mail.glowT,color:Math.random()<.5?"#ffe39a":"#ffb3cf",transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));s.position.copy(f.g.position).add(new THREE.Vector3((Math.random()-.5)*.3,(Math.random()-.5)*.3,(Math.random()-.5)*.3));const z=.35+Math.random()*.35;s.scale.set(z,z,1);scene.add(s);mail.sparks.push({s,l:0,z})}}
   for(let i=mail.sparks.length-1;i>=0;i--){const p=mail.sparks[i];p.l+=dt;const k=p.l/1.1;if(k>=1){scene.remove(p.s);p.s.material.dispose();mail.sparks.splice(i,1);continue}p.s.material.opacity=1-k;const z=p.z*(1-k*.6);p.s.scale.set(z,z,1);p.s.position.y-=dt*.25}
-  mail.stars.forEach(s=>{const k=(now-s.t0)/1000,base=k<.6?2.6+(1-k/.6)*2.2:1.5+Math.sin(t*3+s.ph)*.35;s.sp.scale.set(base,base,1);s.sp.material.rotation=t*.3+s.ph})}
+  mail.stars.forEach(s=>{const k=(now-s.t0)/1000,base=k<.8?4.2+(1-k/.8)*3.5:2.6+Math.sin(t*2.6+s.ph)*.6;s.sp.scale.set(base,base,1);s.sp.material.rotation=t*.3+s.ph})}
 const MAIL_END=8.8;
 function startMailCine(){const M=MAILBOX,c={t0:performance.now(),look:new THREE.Vector3(M.x,1.35,M.z),fly:null,env:null,end:MAIL_END};mail.cine=c;
   clearTimeout(selfieHeartT);selfieLock=true;target=null;if(sitting)standUp();if(frontView)toggleFront();
