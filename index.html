@@ -213,6 +213,7 @@ body.cine .hud-top,body.cine #hint,body.cine #prompt,body.cine .zoompad,body.cin
 .ml-paper.env{background:#ffd6e2}.ml-paper.env>*{opacity:0;transition:opacity .2s}.ml-paper.env::after{opacity:1}
 .mail:has(.fold) .ml-acts,.mail:has(.fold) .ml-note{visibility:hidden}
 @keyframes mlFold{0%{transform:none}30%{transform:scale(.62,.5) rotate(-3deg)}45%{transform:scale(.42,.3) rotate(-3deg)}100%{transform:translateY(75vh) scale(.26,.2) rotate(10deg);opacity:.2}}
+body:has(#prompt:not([hidden]):not(.mini)) .emobar{visibility:hidden}
 </style>
 <script src="photos.js"></script>
 </head>
