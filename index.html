@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 12/6 23:59:59(KST)가 지나면 마무리 페이지로 */
+(function(){var END=Date.parse("2026-12-07T00:00:00+09:00");function chk(){if(Date.now()>=END){location.replace("closed.html");return true}}if(!chk())setInterval(chk,20000)})();</script>
 <script>/* 카톡·트위터·인스타 등 앱 안 브라우저면 바깥 브라우저(사파리/크롬)로 열기 */
 (function(){var u=navigator.userAgent||"",h=location.href,ios=/iPhone|iPad|iPod/i.test(u);
 if(/KAKAOTALK/i.test(u)){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(h);return}
