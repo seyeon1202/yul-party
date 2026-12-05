@@ -1230,7 +1230,7 @@ const ANNOUNCE=[
   {at:10,ms:9000,msg:"⏰ 유리 생일이 10초 남았습니다\n모두 전광판 앞으로 모여주세요!"}];
 let wasBefore=!bdayState().party,nextAmbient=0;
 drawCountdown();
-setInterval(()=>{const P=bdayState().party,L=P?partyList().length:screenList().length;if(!P&&slide===-2)slide=-1;slideT++;if(P){const PL=partyList(),PD={"photos/screen4.jpg":10,"photos/screen6.jpg":10};if(slideT>=(slide===-1?20:slide===-2?25:(PD[PL[slide]]||8))){slideT=0;slide=slide===-1?-2:slide===-2?(L?0:-1):(slide+1>=L?-1:slide+1)}}else if(L){if(slideT>=(slide<0?20:10)){slideT=0;slide=slide+1>=L?-1:slide+1}}else slide=-1;drawCountdown();const st=bdayState();
+setInterval(()=>{const P=bdayState().party,L=P?partyList().length:screenList().length;if(!P&&slide===-2)slide=-1;slideT++;if(P){const PL=partyList(),PD={"photos/screen4.jpg":7,"photos/screen6.jpg":8};if(slideT>=(slide===-1?20:slide===-2?30:(PD[PL[slide]]||8))){slideT=0;slide=slide===-1?-2:slide===-2?(L?0:-1):(slide+1>=L?-1:slide+1)}}else if(L){if(slideT>=(slide<0?20:10)){slideT=0;slide=slide+1>=L?-1:slide+1}}else slide=-1;drawCountdown();const st=bdayState();
   if(!st.party){const left=Math.ceil((bdayTarget()-nowT())/1000);for(const a of ANNOUNCE)if(!a.done&&left<=a.at&&left>a.at-4){a.done=true;toast(a.msg,a.ms)}}
   if(st.party&&wasBefore){wasBefore=false;grandShow();toast("🎉 효리수 비주얼센터 유리야 생일축하해! 🎉",3000)}
   if(st.party&&clock.elapsedTime>nextAmbient){nextAmbient=clock.elapsedTime+(nextAmbient?4+Math.random()*4:32);fireShow(4,1800)}},1000);
