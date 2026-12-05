@@ -193,7 +193,7 @@ body.cine .hud-top,body.cine #hint,body.cine #prompt,body.cine .zoompad,body.cin
 .ml-paper{position:relative;width:min(420px,100%);background:#fff9f2;color:#43303b;border-radius:14px;padding:20px 22px 14px;box-shadow:0 22px 60px rgba(0,0,0,.5);transform-origin:50% 60%;transition:background .3s}
 .ml-paper::after{content:"💌";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;opacity:0;transition:opacity .25s;pointer-events:none}
 .ml-to{margin:0 0 6px;font-family:"Nanum Pen Script",cursive;font-size:32px;line-height:1.1;color:#d63a4b}
-#mlText,.ml-out{display:block;width:100%;height:204px;margin:0;padding:0 2px;border:0;outline:0;resize:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,rgba(214,74,92,.22) 33px,rgba(214,74,92,.22) 34px);color:#43303b;font-family:"Nanum Pen Script",cursive;font-size:26px!important;line-height:34px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;overflow-y:auto}
+#mlText,.ml-out{display:block;width:100%;height:204px;margin:0;padding:0 2px;border:0;outline:0;resize:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,rgba(214,74,92,.22) 33px,rgba(214,74,92,.22) 34px);color:#43303b;font-family:"Nanum Pen Script",cursive;font-size:26px!important;line-height:34px;height:272px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;overflow-y:auto}
 #mlText::placeholder{color:#c4a9b4}
 .ml-out{display:none}
 .ml-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
@@ -271,11 +271,10 @@ body.cine .hud-top,body.cine #hint,body.cine #prompt,body.cine .zoompad,body.cin
 <input type="file" id="bulk" accept="image/*" multiple hidden>
 <input type="file" id="screenFiles" accept="image/*" multiple hidden>
 
-<div class="mail" id="mail" hidden role="dialog" aria-modal="true" aria-labelledby="mlTo" data-st="write">
+<div class="mail" id="mail" hidden role="dialog" aria-modal="true" aria-label="유리에게 편지 쓰기" data-st="write">
   <div class="ml-paper" id="mlPaper">
     <div class="ml-stamp" aria-hidden="true"><b>율파티</b><span>우체국</span><i>2026.12</i></div>
-    <p class="ml-to" id="mlTo">To. 유리에게 💗</p>
-    <textarea id="mlText" maxlength="300" rows="6" placeholder="유리에게 하고 싶은 말을 적어주세요" aria-label="유리에게 쓰는 편지"></textarea>
+    <textarea id="mlText" maxlength="300" rows="6" placeholder="To. 유리에게&#10;&#10;하고 싶은 말을 자유롭게 적어주세요 ✍️" aria-label="유리에게 쓰는 편지"></textarea>
     <div class="ml-out" id="mlOut"></div>
     <div class="ml-foot"><span class="ml-count" id="mlCount">0/300</span><span class="ml-from">From. <b id="mlFrom"></b></span></div>
   </div>
@@ -1017,7 +1016,7 @@ const SELFIE={x:10.6,z:RZ0-2.1},selfie={rt:null,cam:null};
   const spk=new THREE.Mesh(new THREE.PlaneGeometry(.32,.035),new THREE.MeshBasicMaterial({color:"#2a2a2a"}));spk.position.set(px+.05,PY+PH/2-.17,WZ-.097);spk.rotation.y=Math.PI;scene.add(spk);
   selfie.cam=new THREE.PerspectiveCamera(52,SW/SH,.1,60);selfie.cam.position.set(px,1.55,WZ-.3);selfie.cam.lookAt(SELFIE.x,.32,SELFIE.z);
   const tapes=[addTape(px+.05,PY+PH/2+.13,3.65,.74,.03,"↓어차피 잘될 만두↓",.12),addTape(px-.1,PY-PH/2+.05,2.9,.48,-.05,"",.12)];
-  if(document.fonts&&document.fonts.load)document.fonts.load("110px 'Nanum Pen Script'").then(()=>{const a=tapes[0];const t=tapeTex(a.txt);a.m.material.map.dispose();a.m.material.map=t;a.m.material.needsUpdate=true}).catch(()=>{});
+  if(document.fonts&&document.fonts.load)document.fonts.load("110px 'Nanum Pen Script'","↓어차피 잘될 만두↓").then(()=>{const a=tapes[0];const t=tapeTex(a.txt);a.m.material.map.dispose();a.m.material.map=t;a.m.material.needsUpdate=true}).catch(()=>{});
   // 옆 사진 (테이프로 붙인 느낌)
   const src=(window.YUL_PHOTOS||{}).selfieWall;
   if(typeof src==="string"&&/^[\w\-./%]+\.(jpe?g|png|webp)$/i.test(src)){const qx=7.0,QH=3.8,QW=QH*.75,QY=2.9;
@@ -1035,7 +1034,7 @@ var selfieLock=false,selfieHeartT=0;function enterSelfieShot(){selfieLock=true;c
 // ── 유리에게 편지 우체통: 저장하지 않고, 별이 되어 하늘로 ──
 var MAILBOX={x:-7.2,z:-28.4},mail={cine:null,flies:[],sparks:[],stars:[],flagT:-9,bounceT:-9};
 {const M=MAILBOX,g=new THREE.Group();g.position.set(M.x,0,M.z);scene.add(g);mail.g=g;
-  const red=mat("#e2434f",{roughness:.42,metalness:.08}),dark=mat("#5b1f2c",{roughness:.7}),gold=mat("#f3d27a",{roughness:.3,metalness:.65});
+  const red=mat("#c0121c",{roughness:.45,metalness:.05,emissive:"#6a0008",emissiveIntensity:.35}),dark=mat("#5b1f2c",{roughness:.7}),gold=mat("#f3d27a",{roughness:.3,metalness:.65});
   const ped=new THREE.Mesh(new THREE.BoxGeometry(.6,.5,.5),dark);ped.position.y=.25;g.add(ped);
   const bodyG=new THREE.Group();g.add(bodyG);mail.body=bodyG;
   const body=new THREE.Mesh(new THREE.BoxGeometry(.96,1.15,.76),red);body.position.y=1.075;bodyG.add(body);
@@ -1048,7 +1047,7 @@ var MAILBOX={x:-7.2,z:-28.4},mail={cine:null,flies:[],sparks:[],stars:[],flagT:-
   const drawPlate=()=>{if(plateM.map)plateM.map.dispose();plateM.map=canvasTex(512,368,(c,w,h)=>{c.fillStyle="#fff6ec";c.beginPath();c.roundRect?c.roundRect(10,10,w-20,h-20,34):c.rect(10,10,w-20,h-20);c.fill();c.strokeStyle="#e2434f";c.lineWidth=7;c.setLineDash([16,11]);c.stroke();c.setLineDash([]);
     c.fillStyle="#d63a4b";c.textAlign="center";c.textBaseline="middle";c.font="118px 'Nanum Pen Script',cursive";c.fillText("To. 유리 💗",w/2,h*.43);
     c.fillStyle="#9a6b78";c.font="600 40px 'IBM Plex Sans KR',sans-serif";c.fillText("율파티 우체국",w/2,h*.78)});plateM.needsUpdate=true};
-  drawPlate();if(document.fonts&&document.fonts.load)document.fonts.load("118px 'Nanum Pen Script'").then(drawPlate).catch(()=>{});
+  drawPlate();if(document.fonts&&document.fonts.load)document.fonts.load("118px 'Nanum Pen Script'","To. 유리").then(drawPlate).catch(()=>{});
   const flag=new THREE.Group();flag.position.set(.5,1.25,.12);bodyG.add(flag);mail.flag=flag;
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.56,8),gold);pole.position.y=.28;flag.add(pole);
   const fl=new THREE.Mesh(new THREE.BoxGeometry(.025,.17,.24),mat("#ff7aa8",{roughness:.5,emissive:"#ff7aa8",emissiveIntensity:.25}));fl.position.set(.012,.47,.12);flag.add(fl);flag.rotation.x=-Math.PI/2;
