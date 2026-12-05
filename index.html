@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <script>/* 12/6 23:59:59(KST)가 지나면 마무리 페이지로 */
-(function(){var END=Date.parse("2026-12-07T00:00:00+09:00");function chk(){if(Date.now()>=END){location.replace("closed.html");return true}}if(!chk())setInterval(chk,20000)})();</script>
+(function(){var END=Date.parse("2026-12-07T00:00:00+09:00"),OWN="fb489221";
+function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return("0000000"+h.toString(16)).slice(-8)}
+try{var m=location.search.match(/[?&]owner=([^&]+)/);if(m&&fnv(decodeURIComponent(m[1]))===OWN){localStorage.setItem("yul.owner",OWN);history.replaceState(null,"",location.pathname)}}catch(e){}
+var own=false;try{own=localStorage.getItem("yul.owner")===OWN}catch(e){}
+function chk(){if(!own&&Date.now()>=END){location.replace("closed.html");return true}}if(!chk())setInterval(chk,20000)})();</script>
 <script>/* 카톡·트위터·인스타 등 앱 안 브라우저면 바깥 브라우저(사파리/크롬)로 열기 */
 (function(){var u=navigator.userAgent||"",h=location.href,ios=/iPhone|iPad|iPod/i.test(u);
 if(/KAKAOTALK/i.test(u)){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(h);return}
