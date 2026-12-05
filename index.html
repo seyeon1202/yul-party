@@ -2,9 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>/* 카톡 안 브라우저면 바깥 브라우저(사파리/크롬)로 자동으로 열기 */
-(function(){var u=navigator.userAgent||"";if(/KAKAOTALK/i.test(u)){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href)}
-else if(/ Line\//i.test(u)&&!/openExternalBrowser=1/.test(location.search)){location.href=location.href+(location.search?"&":"?")+"openExternalBrowser=1"}})();</script>
+<script>/* 카톡·트위터·인스타 등 앱 안 브라우저면 바깥 브라우저(사파리/크롬)로 열기 */
+(function(){var u=navigator.userAgent||"",h=location.href,ios=/iPhone|iPad|iPod/i.test(u);
+if(/KAKAOTALK/i.test(u)){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(h);return}
+if(/ Line\//i.test(u)){if(!/openExternalBrowser=1/.test(location.search))location.href=h+(location.search?"&":"?")+"openExternalBrowser=1";return}
+var inapp=/Twitter|Instagram|FBAN|FBAV|FB_IAB|NAVER\(inapp|DaumApps|everytimeApp|; wv\)/i.test(u);if(!inapp)return;
+var app=/Twitter/i.test(u)?"트위터(X)":/Instagram/i.test(u)?"인스타그램":/FBAN|FBAV|FB_IAB/i.test(u)?"페이스북":"이 앱";
+try{if(!sessionStorage.getItem("yul.ext")){sessionStorage.setItem("yul.ext","1");location.href=ios?"x-safari-"+h:"intent://"+h.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"}}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="inappBar";d.setAttribute("role","alert");
+d.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:99;width:min(440px,calc(100% - 24px));padding:12px 40px 12px 14px;border-radius:14px;background:#fff4f7;color:#3b2a3a;font:600 13.5px/1.5 'IBM Plex Sans KR',sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4)";
+d.innerHTML="<b style='color:#d63a4b'>"+app+" 앱 안에서는 다른 만두들이 안 보일 수 있어요 🥲</b><br>"+(ios?"오른쪽 위(또는 아래) <b>⋯ / 공유</b> 버튼 → <b>Safari로 열기</b>를 눌러주세요!":"오른쪽 위 <b>⋮</b> 메뉴 → <b>다른 브라우저로 열기</b>를 눌러주세요!")+"<button type='button' aria-label='닫기' style='position:absolute;top:8px;right:8px;border:0;background:none;font-size:18px;color:#9a6b78'>✕</button>";
+d.querySelector("button").onclick=function(){d.remove()};document.body.appendChild(d)})})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>율파티</title>
 <meta name="description" content="유리 생일 축하하러 만두들 모여라! 12월 5일 자정 카운트다운 같이 해요 🥟">
