@@ -1284,7 +1284,7 @@ $("chatForm").addEventListener("submit",e=>{e.preventDefault();const v=$("chatIn
 /* ---------- 함께 보기 (Trystero: 가입 없이 서로 직접 연결) ---------- */
 async function makeRoom(){
   const {joinRoom}=await import("./trystero.js");
-  const R=joinRoom({appId:"yul-birthday-1205-mandu-party"},"plaza");
+  const R=joinRoom({appId:"yul-birthday-1205-mandu-party",relayConfig:{urls:["nostr.red5d.dev","nostrcity-club.fly.dev","relay.bitmacro.cloud","relay.nostr.dev.br","nos.lol","cdn.satellite.earth","nostr.rblb.it","relay-dev.gulugulu.moe","relay.degmods.com","relay.kaleidoswap.com","relay.nostr.blockhenge.com","relay.primal.net"].map(h=>"wss://"+h)}},"plaza");
   const act=R.makeAction("p");const peers=new Map();let mine=null,mineJ="",lastSend=0,cb=null;
   const emit=()=>{if(cb)cb({peers:[...peers].map(([peer,v])=>({peer,isMe:false,presence:v.s}))})};
   const clean=v=>{if(!v||typeof v!=="object"||Array.isArray(v))return null;const o={};for(const k of ["x","y","z","st","r","c","sh","n","m","mi","mt","b","ls","dn","e","ei","ck","ct","lt"]){const x=v[k];if(typeof x==="number"&&isFinite(x))o[k]=x;else if(typeof x==="string")o[k]=x.slice(0,k==="m"?80:24)}return o};
