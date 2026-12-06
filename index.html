@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* 12/6 23:59:59(KST)가 지나면 마무리 페이지로 */
-(function(){var END=Date.parse("2026-12-07T00:00:00+09:00"),OWN="fb489221";
+(function(){var END=Date.parse("2026-12-08T00:00:00+09:00"),OWN="fb489221";
 function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return("0000000"+h.toString(16)).slice(-8)}
 try{var m=location.search.match(/[?&]owner=([^&]+)/);if(m&&fnv(decodeURIComponent(m[1]))===OWN){localStorage.setItem("yul.owner",OWN);history.replaceState(null,"",location.pathname)}}catch(e){}
 var own=false;try{own=localStorage.getItem("yul.owner")===OWN}catch(e){}
@@ -950,7 +950,7 @@ photoSlots.forEach(sl=>{const b=BAKED[sl.n];if(b&&/^[0-9a-f]{32}$/.test(b[0])){s
 
 /* ---------- 생일 카운트다운 (케이크 위) ---------- */
 let TOFF=0;const nowT=()=>Date.now()+TOFF;
-const PARTY_MS=2*864e5;function isAfter(){return nowT()>=bdayTarget()+864e5}function nextBday(){const t=bdayTarget(),y=new Date(t+9*3600e3).getUTCFullYear();return Date.UTC(y+1,11,5)-9*3600e3} /* 12/5 0시 ~ 12/6 23:59:59 (KST) 축하 모드 */
+const PARTY_MS=3*864e5;function isAfter(){return nowT()>=bdayTarget()+864e5}function nextBday(){const t=bdayTarget(),y=new Date(t+9*3600e3).getUTCFullYear();return Date.UTC(y+1,11,5)-9*3600e3} /* 12/5 0시 ~ 12/6 23:59:59 (KST) 축하 모드 */
 function bdayTarget(){const now=nowT(),k=new Date(now+9*3600e3),y=k.getUTCFullYear();let t=Date.UTC(y,11,5)-9*3600e3;if(now>=t+PARTY_MS)t=Date.UTC(y+1,11,5)-9*3600e3;return t}
 function bdayState(){const now=nowT(),t=bdayTarget();if(now>=t)return{party:true};let s=Math.floor((t-now)/1000);const d=Math.floor(s/86400);s%=86400;
   const p=n=>String(n).padStart(2,"0");return{party:false,d,hms:`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}}
