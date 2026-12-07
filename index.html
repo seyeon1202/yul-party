@@ -1193,7 +1193,7 @@ function drawScreen(st){const g=scrC.getContext("2d"),w=2000,h=scrC.height,list=
       const tw=Math.min(g.measureText(MSG).width,w-160),hs=1+.12*pulse;[[w/2-tw/2-70,512],[w/2+tw/2+70,512]].forEach(([x,y])=>{g.save();g.translate(x,y);g.scale(hs,hs);g.fillStyle="#ff5fa2";g.font="84px 'IBM Plex Sans KR', sans-serif";g.fillText("♥",0,30);g.restore()});
       g.shadowBlur=0;g.fillStyle="rgba(255,255,255,.08)";g.fillRect(260,640,w-520,110);
       const m=SCR_MSGS.length?SCR_MSGS[Math.floor(tt/4)%SCR_MSGS.length]:null;g.font="600 52px 'IBM Plex Sans KR', sans-serif";
-      if(m){g.fillStyle="#ffd45e";g.fillText(`💬 ${m[0]} : ${m[1]}`.slice(0,46),w/2,712,w-600)}else{g.fillStyle="rgba(255,241,247,.85)";g.fillText("채팅으로 유리에게 축하 메시지를 남겨주세요 🥟",w/2,712,w-600)}}
+      const lastDay=nowT()>=bdayTarget()+2*864e5;if(lastDay&&(!m||Math.floor(tt/4)%2===0)){g.fillStyle="#ff9fd0";g.fillText("⏰ 율파티는 오늘 밤 11:59까지 열려요!",w/2,712,w-600)}else if(m){g.fillStyle="#ffd45e";g.fillText(`💬 ${m[0]} : ${m[1]}`.slice(0,46),w/2,712,w-600)}else{g.fillStyle="rgba(255,241,247,.85)";g.fillText("채팅으로 유리에게 축하 메시지를 남겨주세요 🥟",w/2,712,w-600)}}
     else{try{g.letterSpacing="14px"}catch(e){}g.fillStyle="rgba(246,230,184,.88)";g.font="500 50px 'IBM Plex Mono', monospace";g.fillText("YURI BIRTHDAY · 12.05 12시까지",w/2,250,w-120);
       try{g.letterSpacing="8px"}catch(e){}g.fillStyle="#f6e6b8";g.font="500 250px 'IBM Plex Mono', monospace";g.fillText((st.d>0?`D-${st.d} `:"")+st.hms,w/2,540,w-100);
       try{g.letterSpacing="4px"}catch(e){}g.shadowColor="rgba(255,143,196,.7)";g.fillStyle="#ff8fc4";g.font="600 64px 'Cormorant Garamond', 'Gowun Batang', serif";g.fillText("HAPPY BIRTHDAY YUL ♥",w/2,680)}}
