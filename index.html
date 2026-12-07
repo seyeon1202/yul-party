@@ -911,7 +911,11 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelectorAll(".
 $("charBtn").addEventListener("click",()=>openDrawer("charDrawer"));
 $("leaveBtn").addEventListener("click",()=>{document.querySelectorAll(".drawer").forEach(d=>d.hidden=true);$("bye").hidden=false;$("byeBack").focus()});
 $("frontBtn").addEventListener("click",toggleFront);
-$("charForm").addEventListener("submit",e=>{e.preventDefault();me.name=$("cName").value.trim();me.tone=(document.querySelector('input[name=ctone]:checked')||{}).value||customTone||"plain";me.shape=(document.querySelector('input[name=cshape]:checked')||{}).value||"bao";store.set("yuri.shape",me.shape);
+/* 방문 알림: 세연님 폰 ntfy 앱으로 (주인 기기 제외, 세션당 한 번) */
+function notifyVisit(){try{if(localStorage.getItem("yul.owner")||sessionStorage.getItem("yul.ntfy"))return;sessionStorage.setItem("yul.ntfy","1")}catch(e){}
+  const nm=(me.name||"").trim()||"이름 없는 만두";fetch("https://ntfy.sh/yulparty-6krvfozdyj",{method:"POST",body:"🥟 "+nm+"님이 율파티에 들어왔어요"}).catch(()=>{})}
+setTimeout(()=>{if($("charDrawer").hidden)notifyVisit()},12000);
+$("charForm").addEventListener("submit",e=>{e.preventDefault();setTimeout(notifyVisit,300);me.name=$("cName").value.trim();me.tone=(document.querySelector('input[name=ctone]:checked')||{}).value||customTone||"plain";me.shape=(document.querySelector('input[name=cshape]:checked')||{}).value||"bao";store.set("yuri.shape",me.shape);
   store.set("yuri.name",me.name);store.set("yuri.tone",me.tone);restyle(player,me.tone,me.name||"나",me.shape);$("charDrawer").hidden=true;toast("만두 준비 완료!");if(!window.__welcomed){window.__welcomed=1;if(!document.getElementById("welcome").classList.contains("show"))setTimeout(()=>window.__showWelcome&&window.__showWelcome(),2600)}});
 if(!me.name)setTimeout(()=>openDrawer("charDrawer"),400);
 
